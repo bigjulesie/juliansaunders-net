@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.js-nav a{text-decoration:none;transition:color .2s ease}
+.js-nav a.nl:hover{color:#1d1d1f !important}
+.js-nav a.pill:hover{background:#1d1d1f !important;color:#fff !important}
+</style>
+</helmet>
+<header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="Main.dc.html" aria-label="Jules Saunders, home" style="display: inline-flex; align-items: center; padding: 8px 0"><img src="/_blob/9ac5eac2575b5b8b5da7695a102bdfc7" alt="Jules Saunders" width="200" height="30" style="display: block; height: 30px; width: auto"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="4">
+<a class="nl" href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
+</sc-for>
+<a class="pill" href="Sona.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #e8e8ed; color: #1d1d1f; font-size: 14px; font-weight: 500">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #e8590c; box-shadow: 0 0 0 3px rgba(232,89,12,0.18)"></span>Talk to my sona</a>
+</div>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","thinking","building","working","about","contact"],"default":"home"},"$preview":{"width":1440,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const base = 'font-size: 14px; padding: 10px 0; ';
+    const links = [
+      { id: 'thinking', label: 'Thinking', href: 'Thinking.dc.html' },
+      { id: 'building', label: 'Building', href: 'Building.dc.html' },
+      { id: 'working', label: 'Working together', href: 'WorkingTogether.dc.html' },
+      { id: 'about', label: 'About', href: 'About.dc.html' }
+    ].map((l) => ({
+      ...l,
+      current: l.id === active ? 'page' : 'false',
+      style: base + (l.id === active ? 'color: #1d1d1f; font-weight: 600' : 'color: #6e6e73; font-weight: 450')
+    }));
+    return { links };
+  }
+}
+</script>
+</body>
+</html>

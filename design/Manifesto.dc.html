@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manifesto: The future is a design opportunity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
+.mf{transition:background .6s ease,color .6s ease}
+.mf p{transition:color .6s ease}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<dc-import name="Nav" active="thinking" hint-size="100%,64px"></dc-import>
+<main class="mf" style="background: {{bg}}; color: {{ink}}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: {{muted}}">MANIFESTO · [x] MIN READ</p>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{toggle}}" aria-pressed="{{darkPressed}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{line}}; background: transparent; color: {{ink}}; font: inherit; font-size: 13px; cursor: pointer">{{modeLabel}}</button>
+<button type="button" onClick="{{share}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{line}}; background: transparent; color: {{ink}}; font: inherit; font-size: 13px; cursor: pointer">{{shareLabel}}</button>
+</div>
+</div>
+
+<article style="max-width: 860px; margin: 0 auto; padding: 120px 24px 160px">
+<h1 style="margin: 0; font-size: clamp(52px, 8vw, 104px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 700">The future is a <span style="background: linear-gradient(92deg, #f59f00 0%, #e8590c 45%, #d6336c 100%); -webkit-background-clip: text; background-clip: text; color: transparent">design opportunity.</span></h1>
+
+<div style="margin-top: 120px; display: flex; flex-direction: column; gap: 32px; font-size: 24px; line-height: 1.5; letter-spacing: -0.01em; font-weight: 400">
+<p style="margin: 0; color: {{soft}}">We are entering an age of extraordinary technological capability. Artificial intelligence is transforming what individuals can imagine, create and achieve.</p>
+<p style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 650">But the ability to create does not tell us what is worth creating.</p>
+<p style="margin: 0; color: {{soft}}">Without human vision, conviction and creative direction, we risk building a future that is technologically remarkable but culturally mediocre. A world of greater abundance, but less distinction. More output, but not necessarily more value.</p>
+<p style="margin: 0; font-weight: 600">I believe humanity must take an active role in designing its future.</p>
+</div>
+
+<blockquote style="margin: 120px 0; padding: 0">
+<p style="margin: 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.1; letter-spacing: -0.04em; font-weight: 650; color: {{muted}}">Design, in its fullest sense, is <span style="color: {{ink}}">the conscious process of imagining a more desirable future and giving it form.</span></p>
+</blockquote>
+
+<div style="display: flex; flex-direction: column; gap: 32px; font-size: 24px; line-height: 1.5; letter-spacing: -0.01em">
+<p style="margin: 0; color: {{soft}}">It requires more than intelligence. It requires imagination, individuality, empathy, opinion, judgement and taste. It requires the courage to question convention and the determination to translate our ideas into reality, from the overarching vision to the smallest detail.</p>
+<p style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 650">Technology gives us the means. <span style="color: #e8590c">We must provide the intention.</span></p>
+<p style="margin: 0; color: {{soft}}">But the future is not designed through grand visions alone. It is shaped through millions of individual decisions, through the businesses we build, the products we create, the services we deliver and the experiences we provide for one another.</p>
+</div>
+
+<ul style="list-style: none; margin: 120px 0; padding: 0; display: flex; flex-direction: column; gap: 20px; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 600">
+<li style="padding-top: 20px; border-top: 1px solid {{line}}">Every product is an opportunity to express a better idea about how the world could work.</li>
+<li style="padding-top: 20px; border-top: 1px solid {{line}}">Every organisation is an opportunity to challenge what has become accepted.</li>
+<li style="padding-top: 20px; border-top: 1px solid {{line}}">Every individual has the capacity to contribute.</li>
+</ul>
+
+<div style="display: flex; flex-direction: column; gap: 32px; font-size: 24px; line-height: 1.5; letter-spacing: -0.01em">
+<p style="margin: 0; color: {{soft}}">My own work is an exploration of that belief. I think about the future at scale and seek to realise its possibilities through tangible products, businesses and experiences.</p>
+<p style="margin: 0; color: {{soft}}">I want to encourage others to do the same.</p>
+<p style="margin: 0; color: {{soft}}">Because change is inevitable, but progress requires intention.</p>
+</div>
+
+<p style="margin: 120px 0 0; font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -0.05em; font-weight: 700">The future is ours to design.</p>
+<div style="margin-top: 56px; display: flex; flex-direction: column; gap: 8px">
+<img src="{{signSrc}}" alt="Jules" width="247" height="96" style="display: block; height: 96px; width: auto">
+<span style="font-size: 15px; color: {{muted}}">Jules Saunders · [Month Year]</span>
+</div>
+<div style="margin-top: 80px; padding-top: 32px; border-top: 1px solid {{line}}; display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 17px">
+<a href="Thinking.dc.html" style="color: {{link}}">More thinking ›</a>
+<a href="Sona.dc.html" style="color: {{link}}">Discuss it with my sona ›</a>
+<a href="Contact.dc.html" style="color: {{link}}">Tell me what you think ›</a>
+</div>
+</article>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, copied: false }; }
+  renderVals() {
+    const d = this.state.dark;
+    return {
+      bg: d ? '#000' : '#fff', ink: d ? '#f5f5f7' : '#1d1d1f', soft: d ? '#d2d2d7' : '#424245',
+      muted: d ? '#a1a1a6' : '#6e6e73', line: d ? '#333336' : '#d2d2d7', chip: d ? '#1d1d1f' : '#f5f5f7',
+      link: d ? '#2997ff' : '#0066cc', signSrc: d ? '/_blob/376d5109af96203d995769c6f4b0900c' : '/_blob/c9d116b67501d89245a542431b5cf364',
+      darkPressed: d ? 'true' : 'false', modeLabel: d ? 'Light reading' : 'Dark reading',
+      toggle: () => this.setState({ dark: !d }),
+      shareLabel: this.state.copied ? 'Link copied' : 'Copy link',
+      share: () => this.setState({ copied: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

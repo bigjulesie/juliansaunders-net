@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building: ventures, products and experiments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
+.btn:hover{background:#0077ed !important;text-decoration:none}
+.seg{transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased">
+<dc-import name="Nav" active="building" hint-size="100%,64px"></dc-import>
+<main>
+<section style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 64px">
+<p style="margin: 0 0 24px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">BUILDING</p>
+<h1 style="margin: 0; max-width: 960px; font-size: clamp(52px, 8vw, 112px); line-height: 0.96; letter-spacing: -0.055em; font-weight: 700">Ideas are only <span style="color: #86868b">the beginning.</span></h1>
+<p style="margin: 40px 0 0; max-width: 720px; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: #424245">I've always been fascinated by the journey from imagination to reality.</p>
+<ol style="list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid #d2d2d7">
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">01</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Recognising an opportunity.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">02</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Challenging an assumption.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">03</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Developing a proposition.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">04</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Designing the experience.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">05</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Working through the details.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">06</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Building something that didn't previously exist.</span></li>
+</ol>
+<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px; font-size: 19px; line-height: 1.55; color: #424245">
+<p style="margin: 0">For me, these are not separate disciplines. They are all part of the process of design.</p>
+<p style="margin: 0">These are some of the businesses, products and experiments through which I'm exploring what is possible.</p>
+</div>
+</section>
+
+<div style="position: sticky; top: 72px; z-index: 10; display: flex; justify-content: center; padding: 8px 24px">
+<div role="group" aria-label="Show" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(232,232,237,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px)">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="4">
+<button class="seg" type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 0">
+<sc-if value="{{showV}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 40px 0 0; font-size: 15px; font-weight: 600; color: #6e6e73">Ventures</h2>
+<article aria-labelledby="v0" style="padding: 100px 0; border-top: 1px solid #d2d2d7; display: flex; flex-wrap: wrap; flex-direction: row; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 14px; background: #8e7dff"></span>VENTURE · CO-FOUNDER</p>
+<h3 id="v0" style="margin: 0; font-size: 56px; line-height: 1; letter-spacing: -0.045em; font-weight: 700">Sonaverse</h3>
+<p style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 600; color: #5e4ad6">What if an individual’s knowledge and experience were no longer constrained by their availability?</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">Sonaverse enables people to create conversational representations of their knowledge, experience and individuality, allowing others to engage with them through text and voice.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">It explores a future in which artificial intelligence amplifies human individuality rather than replacing it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 8px">
+<span style="padding: 8px 14px; border-radius: 999px; background: #f5f5f7; font-size: 14px; font-weight: 500">Co-founder</span>
+<a href="https://sonaverse.ai" style="font-size: 17px; font-weight: 500">sonaverse.ai ↗</a>
+<a href="#" style="font-size: 17px; font-weight: 500; color: #6e6e73">Case study, coming soon</a>
+</div>
+</div>
+<figure style="flex: 1 1 440px; margin: 0; aspect-ratio: 4 / 3; border-radius: 28px; background: #f5f5f7; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box">
+<figcaption style="font-size: 14px; color: #6e6e73">[Sonaverse: real product screenshots or photography]</figcaption>
+</figure>
+</article>
+<article aria-labelledby="v1" style="padding: 100px 0; border-top: 1px solid #d2d2d7; display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #ffb340"></span>VENTURE</p>
+<h3 id="v1" style="margin: 0; font-size: 56px; line-height: 1; letter-spacing: -0.045em; font-weight: 700">Love Sunny</h3>
+<p style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 600; color: #a35200">What if dating technology were designed around who we are rather than how we look?</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">Love Sunny is an AI matchmaking service designed to help people discover meaningful relationships through a deeper understanding of personality, character, values and compatibility.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">It challenges the conventions of contemporary online dating and explores how technology can help people connect more meaningfully.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 8px">
+<span style="padding: 8px 14px; border-radius: 999px; background: #f5f5f7; font-size: 14px; font-weight: 500">[Your role]</span>
+<a href="https://lovesunny.me" style="font-size: 17px; font-weight: 500">lovesunny.me ↗</a>
+<a href="#" style="font-size: 17px; font-weight: 500; color: #6e6e73">Case study, coming soon</a>
+</div>
+</div>
+<figure style="flex: 1 1 440px; margin: 0; aspect-ratio: 4 / 3; border-radius: 28px; background: #f5f5f7; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box">
+<figcaption style="font-size: 14px; color: #6e6e73">[Love Sunny: real product screenshots or photography]</figcaption>
+</figure>
+</article>
+<article aria-labelledby="v2" style="padding: 100px 0; border-top: 1px solid #d2d2d7; display: flex; flex-wrap: wrap; flex-direction: row; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 4px; background: #2997ff"></span>VENTURE</p>
+<h3 id="v2" style="margin: 0; font-size: 56px; line-height: 1; letter-spacing: -0.045em; font-weight: 700">mktgXploit</h3>
+<p style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 600; color: #0066cc">How can marketers turn technological change into commercial opportunity?</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">mktgXploit explores the evolving relationship between artificial intelligence, marketing, creativity and commercial performance.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">It helps marketing professionals navigate emerging technologies, recognise opportunities and make more informed decisions about how to exploit them.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 8px">
+<span style="padding: 8px 14px; border-radius: 999px; background: #f5f5f7; font-size: 14px; font-weight: 500">[Your role]</span>
+<a href="https://marketingexploit.com" style="font-size: 17px; font-weight: 500">marketingexploit.com ↗</a>
+<a href="#" style="font-size: 17px; font-weight: 500; color: #6e6e73">Case study, coming soon</a>
+</div>
+</div>
+<figure style="flex: 1 1 440px; margin: 0; aspect-ratio: 4 / 3; border-radius: 28px; background: #f5f5f7; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box">
+<figcaption style="font-size: 14px; color: #6e6e73">[mktgXploit: real product screenshots or photography]</figcaption>
+</figure>
+</article>
+</sc-if>
+
+<sc-if value="{{showE}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 100px 0; border-top: 1px solid #d2d2d7">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #6e6e73">Products and experiments</h2>
+<p style="margin: 16px 0 0; max-width: 640px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 650">Smaller, earlier and more personal. <span style="color: #86868b">The workshop, where ideas are tested in public.</span></p>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<article style="padding: 40px; border-radius: 28px; border: 1px dashed #c7c7cc; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span>PRODUCT · IPHONE</span><span style="color: #1d8a3a">● IN DEVELOPMENT</span></p>
+<h3 style="margin: 0; font-size: 40px; letter-spacing: -0.04em; font-weight: 700">Hummo</h3>
+<p style="margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d8a3a">What if you never had to worry about losing a recording?</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">Hummo is an iPhone voice recording application being developed around a simple but important principle: when something is worth recording, it is worth preserving.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">It is an exploration of reliability, simplicity and confidence as fundamental qualities of good design.</p>
+<a href="Subscribe.dc.html" style="font-size: 17px; font-weight: 500">Follow its progress ›</a>
+</article>
+<article style="padding: 40px; border-radius: 28px; border: 1px dashed #c7c7cc; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span>EXPERIMENT · WEB</span><span style="color: #c4264f">● IN DEVELOPMENT</span></p>
+<h3 style="margin: 0; font-size: 40px; letter-spacing: -0.04em; font-weight: 700">Game of My Life</h3>
+<p style="margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #c4264f">What can happen when an interesting idea meets imagination and technology?</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">Inspired by a social media post that captured the imagination of more than a million viewers, Game of My Life is an experiment in translating an idea into an interactive online experience.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">It explores the extraordinary creative possibilities now available to individuals.</p>
+<a href="Subscribe.dc.html" style="font-size: 17px; font-weight: 500">Follow its progress ›</a>
+</article>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showP}}" hint-placeholder-val="{{ true }}">
+<article style="margin: 0 0 120px; padding: 64px; border-radius: 32px; background: #f5f5f7; display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">PROFESSIONAL PRACTICE</p>
+<h3 style="margin: 0; font-size: 56px; letter-spacing: -0.045em; font-weight: 700">Daring Exploit</h3>
+<p style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 600; color: #e8590c">What could your organisation become?</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">Daring Exploit brings together strategic thinking, creative direction, product design and AI-enabled engineering to help ambitious organisations realise new commercial opportunities.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">It is the professional practice through which I apply my experience and capabilities to the ambitions of others.</p>
+</div>
+<a class="btn" href="WorkingTogether.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Explore working together</a>
+</article>
+</sc-if>
+</section>
+
+<section style="background: #000; color: #f5f5f7">
+<div style="max-width: 1120px; margin: 0 auto; padding: 140px 24px; display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px">
+<h2 style="margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 700">A lifetime of building.</h2>
+<p style="margin: 28px 0 0; font-size: 24px; line-height: 1.4; color: #a1a1a6">My current work builds on decades of experience across design, technology, entrepreneurship and product development. <span style="color: #f5f5f7">The technologies have changed enormously. The fascination with what people can imagine and create has remained constant.</span></p>
+</div>
+<a href="About.dc.html" style="font-size: 19px; font-weight: 500; color: #2997ff">More about my background ›</a>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6050}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { seg: 'all' }; }
+  renderVals() {
+    const cur = this.state.seg;
+    const segs = [['all', 'Everything'], ['v', 'Ventures'], ['e', 'Products and experiments'], ['p', 'Practice']].map(([id, label]) => ({
+      label, pressed: id === cur ? 'true' : 'false', pick: () => this.setState({ seg: id }),
+      style: 'min-height: 36px; padding: 0 16px; border-radius: 999px; border: 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; ' + (id === cur ? 'background: #fff; color: #1d1d1f; box-shadow: 0 1px 4px rgba(0,0,0,0.12)' : 'background: transparent; color: #424245')
+    }));
+    return { segs, showV: cur === 'all' || cur === 'v', showE: cur === 'all' || cur === 'e', showP: cur === 'all' || cur === 'p' };
+  }
+}
+</script>
+</body>
+</html>
