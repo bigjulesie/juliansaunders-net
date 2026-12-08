@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB" data-page="privacy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Jules Saunders</title>
+<meta name="description" content="How juliansaunders.net handles analytics and personal data: no cookies, no ad tracking.">
+<link rel="canonical" href="https://juliansaunders.net/privacy">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Jules Saunders">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Privacy policy">
+<meta property="og:description" content="No cookies. No ad tracking.">
+<meta property="og:url" content="https://juliansaunders.net/privacy">
+<meta property="profile:first_name" content="Jules">
+<meta property="profile:last_name" content="Saunders">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@juliansaunders">
+<meta name="twitter:creator" content="@juliansaunders">
+<meta name="twitter:title" content="Privacy policy">
+<meta name="twitter:description" content="No cookies. No ad tracking.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/brand/wordmark-J-ink.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1d1d1f;font-family:Geist,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video{display:block;max-width:100%;height:auto}
+a{color:#0066cc;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #0071e3;outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.top-in{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand img{height:28px;width:auto}
+.top-link{font-size:14px;font-weight:500;color:#424245}
+.eyebrow{margin:0 0 28px;font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.16em;color:#6e6e73}
+.label{margin:0 0 20px;font-size:17px;font-weight:600;color:#e8590c}
+.display{margin:0;font-size:clamp(48px,8.4vw,112px);line-height:.98;letter-spacing:-.05em;font-weight:700;text-wrap:balance}
+.sunrise{background:linear-gradient(92deg,#f59f00 0%,#e8590c 45%,#d6336c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2{margin:0;max-width:900px;font-size:clamp(38px,5.6vw,72px);line-height:1.04;letter-spacing:-.04em;font-weight:700;text-wrap:balance}
+.soft{color:#86868b}
+.lede{margin:28px 0 0;max-width:720px;font-size:clamp(19px,2vw,24px);line-height:1.4;letter-spacing:-.01em;color:#6e6e73}
+.lede.ink{color:#1d1d1f;font-weight:500}
+.narrow{max-width:640px}
+.actions{margin:44px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 26px;border-radius:999px;background:#0071e3;color:#fff;font-size:17px;font-weight:500;border:0;font-family:inherit;cursor:pointer;transition:background .2s ease}
+.btn:hover{background:#0077ed;text-decoration:none}
+.btn-light{background:#fff;color:#1d1d1f}
+.btn-light:hover{background:#f5f5f7}
+.more{font-size:17px;font-weight:500}
+.prose p{margin:0 0 20px;font-size:19px;line-height:1.6;color:#424245;max-width:640px}
+.prose p:last-child{margin-bottom:0}
+
+/* 1 intro */
+.intro{padding:96px 0 112px}
+.intro-grid{display:grid;gap:56px;align-items:center}
+.intro.has-portrait .intro-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.kicker{margin:20px 0 0;max-width:720px;font-size:clamp(19px,2vw,24px);line-height:1.4;font-weight:600;letter-spacing:-.01em}
+.portrait{margin:0}
+.portrait-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px;background:#f5f5f7}
+
+/* 2 story */
+.story{padding:120px 0;border-top:1px solid #d2d2d7}
+.story-grid{margin-top:48px}
+.shot{margin:64px 0 0;border-radius:28px;overflow:hidden;background:#f5f5f7;box-shadow:0 30px 80px rgba(0,0,0,.12)}
+.shot video,.shot img{width:100%}
+
+/* 3 philosophy */
+.philosophy{background:#f5f5f7;padding:140px 0}
+.statement{margin:40px 0 0;max-width:940px;font-size:clamp(24px,3vw,38px);line-height:1.22;letter-spacing:-.025em;font-weight:600}
+.two-col{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 64px;max-width:940px}
+.two-col p{margin:0;font-size:19px;line-height:1.55;color:#424245}
+.close{margin:56px 0 0;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;font-weight:700}
+.philosophy .actions{margin-top:24px}
+
+/* 4 projects */
+.projects{padding:140px 0 120px}
+.feature{margin-top:72px;display:grid;gap:40px 64px;align-items:center;padding:64px;border-radius:32px;background:#000;color:#f5f5f7}
+.feature.has-shot{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.tag{margin:0 0 24px;display:flex;align-items:center;gap:12px;font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;color:#a1a1a6}
+.mark{flex:none;display:inline-block}
+.feature-name{margin:0;font-size:clamp(48px,6vw,80px);line-height:1;letter-spacing:-.05em;font-weight:700;color:#fff}
+.feature-desc{margin:24px 0 32px;max-width:560px;font-size:clamp(22px,2.4vw,30px);line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--accent)}
+.feature .more{color:#2997ff}
+.feature-shot{margin:0;border-radius:20px;overflow:hidden}
+.plist{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:56px 48px}
+.pitem{padding-top:28px;border-top:1px solid #d2d2d7;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pshot{margin:0 0 12px;width:100%;border-radius:20px;overflow:hidden;background:#f5f5f7}
+.pname{margin:0;display:flex;align-items:center;gap:12px;font-size:32px;line-height:1.1;letter-spacing:-.035em;font-weight:700}
+.pdesc{margin:0;font-size:17px;line-height:1.55;color:#424245;flex:1}
+.status{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1d8a3a;padding:6px 12px;border-radius:999px;background:#eef7f0}
+
+/* 5 follow */
+.follow{padding:120px 0;border-top:1px solid #d2d2d7}
+.follow-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px 80px;align-items:start}
+.socials{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #d2d2d7}
+.social{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 4px;border-bottom:1px solid #d2d2d7;color:#1d1d1f;transition:color .2s ease}
+.social:hover{text-decoration:none;color:#0066cc}
+.social-label{font-size:21px;font-weight:600;letter-spacing:-.015em}
+.social-handle{font-size:15px;color:#6e6e73}
+.social-arrow{margin-left:auto;color:#86868b}
+.subscribe{margin-top:40px;padding:32px;border-radius:28px;background:#f5f5f7}
+.sub-name{margin:0;font-size:24px;letter-spacing:-.02em}
+.sub-body,.sub-support{margin:8px 0 0;color:#424245}
+.sub-row{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.sub-row input{flex:1 1 220px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid #d2d2d7;font:inherit;background:#fff}
+.consent{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#424245}
+
+/* 6 commercial */
+.commercial{background:#000;color:#f5f5f7;padding:140px 0}
+.commercial .h2{color:#fff}
+.co-grid{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px 80px;align-items:start}
+.prose.light p{color:#d2d2d7}
+.caps{list-style:none;margin:0;padding:0;border-top:1px solid #333336}
+.caps li{padding:14px 0;border-bottom:1px solid #333336;font-size:19px;font-weight:500;color:#f5f5f7}
+.co-close{margin:64px 0 0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.03em;font-weight:700;color:#a1a1a6}
+
+/* 7 sona */
+.sona{padding:120px 0;text-align:center}
+.sona .h2,.sona .lede{margin-left:auto;margin-right:auto}
+.sona .actions{justify-content:center}
+
+/* 8 footer */
+.foot{padding:72px 0 32px;background:#f5f5f7;color:#424245;font-size:15px}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
+.foot-mark{height:30px;width:auto}
+.foot-tag{margin:16px 0 0;font-size:19px;font-weight:600;color:#1d1d1f;letter-spacing:-.01em}
+.foot-cols{display:flex;flex-wrap:wrap;gap:24px 72px}
+.foot-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.foot-cols a{color:#424245}
+.foot-cols a:hover{color:#1d1d1f}
+.foot-small{margin-top:56px;font-size:13px;color:#6e6e73}
+.foot-small p{margin:0;padding-top:20px;border-top:1px solid #d2d2d7}
+
+@media (max-width:860px){
+ .intro.has-portrait .intro-grid,.feature.has-shot,.follow-grid,.co-grid{grid-template-columns:1fr}
+ .intro.has-portrait .portrait{order:-1;max-width:420px}
+}
+@media (max-width:600px){
+ .wrap{padding:0 20px}
+ .intro{padding:56px 0 80px}
+ .story,.follow{padding:88px 0}
+ .philosophy,.commercial{padding:96px 0}
+ .projects{padding:96px 0 88px}
+ .feature{margin-top:48px;padding:36px 24px;border-radius:28px}
+ .actions{gap:14px 24px}
+ .btn{width:100%;justify-content:center}
+ .actions .more{width:100%;text-align:center}
+ .shot{margin-top:48px;border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+<div class="wrap top-in">
+<a href="/" class="brand" data-track="Home Click" data-track-data='{&quot;placement&quot;: &quot;header&quot;}'><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="200" height="30"></a>
+
+</div>
+</header>
+<main class="wrap" style="padding-top:96px;padding-bottom:120px">
+<p class="eyebrow">PRIVACY</p>
+<h1 id="intro-title" class="h2">Privacy policy.</h1>
+<div class="prose" style="margin-top:48px">
+<p>juliansaunders.net does not use cookies, advertising trackers or third-party marketing pixels, and it does not ask you to register for anything.</p>
+<p>To understand which pages are useful, the site uses Vercel Web Analytics. It counts page views and a few anonymous interactions, such as which links are followed, without cookies and without identifying you. It records the page, the referring site, any campaign tags in the link (such as utm_source), and your approximate country, device type, browser and operating system. Visits are not linked across days or across other websites.</p>
+<p>Fonts are served by Google Fonts, which receives your IP address when your browser requests them.</p>
+<p>Links to other sites, including Kybernaut, Sonaverse, Daring Exploit and social networks, are governed by those sites' own policies.</p>
+<p>If you have a question about this site and your data, please get in touch through <a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>.</p>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div>
+<img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="200" height="30" class="foot-mark">
+<p class="foot-tag">The future is ours to design.</p>
+</div>
+<nav aria-label="Footer" class="foot-cols">
+<ul role="list">
+<li><a href="/" data-track="Home Click" data-track-data='{&quot;placement&quot;: &quot;footer&quot;}'>Personal website</a></li>
+<li><a href="/working-together" data-track="Enquiry Start" data-track-data='{&quot;placement&quot;: &quot;footer&quot;}'>Contact</a></li>
+
+<li><a href="/privacy">Privacy policy</a></li>
+</ul>
+<ul role="list"><li><a href="https://x.com/juliansaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;x&quot;, &quot;placement&quot;: &quot;footer&quot;}'>X</a></li><li><a href="https://instagram.com/juliansaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;instagram&quot;, &quot;placement&quot;: &quot;footer&quot;}'>Instagram</a></li></ul>
+</nav>
+</div>
+<div class="wrap foot-small"><p>© Jules Saunders. No cookies. No ad tracking.</p></div>
+</footer>
+<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+(function(){
+var q=new URLSearchParams(location.search),k='cp-utm',u={};
+['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(n){if(q.get(n))u[n]=q.get(n)});
+try{if(Object.keys(u).length)sessionStorage.setItem(k,JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem(k)||'{}')}catch(_){}
+var page=document.documentElement.dataset.page;
+function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
+document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
+var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
+var f=document.querySelector('[data-subscribe]');
+if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
+if(!r.ok)throw 0;send('Email Subscribe',{placement:'follow'});f.reset();msg.textContent='Thank you. Please check your inbox to confirm.'})
+.catch(function(){msg.textContent='Something went wrong. Please try again.'})});
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

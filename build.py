@@ -236,3 +236,6 @@ page('manifesto', 'Manifesto: the future is a design opportunity · Jules Saunde
 s = inject('<main style="max-width: 1120px; margin: 0 auto; padding: 160px 24px; font-family: Geist, system-ui, sans-serif; color: #1d1d1f"><p style="margin: 0 0 24px; font-family: \'Geist Mono\', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">404</p><h1 style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.05em; font-weight: 700">Not designed yet. <span style="color: #86868b">But it might be soon.</span></h1><p style="margin: 40px 0 0; font-size: 21px"><a href="/" style="color: #0066cc; text-decoration: none">Back to the home page ›</a></p></main><div style="font-family: Geist, system-ui, sans-serif"><dc-import name="Footer"></dc-import></div>', '')
 s = '<div style="font-family: Geist, system-ui, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased">' + nav('') + '</div>' + s.split('</main>',1)[0].split('<main',1)[0] + '<main' + s.split('<main',1)[1]
 page('404', 'Not found · Jules Saunders', 'This page has not been designed yet.', 'body{margin:0}', fix(s))
+
+# ---------- Creator landing pages (/kybernaut, ...) and /privacy ----------
+subprocess.run(['python3', 'creator.py'], check=True)
