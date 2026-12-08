@@ -15,7 +15,12 @@
     "title_accent": "design opportunity.",
     "body": "I'm Jules Saunders. A founder, designer and technologist with a lifelong fascination for what becomes possible when human imagination meets technology.",
     "kicker": "I don't just think about the future. I enjoy building it.",
-    "portrait": {"src": "", "alt": "Jules Saunders", "width": 0, "height": 0}
+    "portrait": {
+      "src": "/creators/kybernaut/portrait.jpg",
+      "alt": "Jules Saunders speaking on stage",
+      "width": 792,
+      "height": 990
+    }
   },
   "story": {
     "eyebrow": "Why I created Kybernaut",
@@ -27,10 +32,33 @@
       "It is also an expression of something I believe passionately: that we have far more power to shape our futures than we realise.",
       "Artificial intelligence is giving individuals extraordinary new creative capabilities. What matters is the imagination, vision and judgement we bring to them."
     ],
-    "media": {"type": "", "src": "", "poster": "", "alt": "", "width": 0, "height": 0},
+    "media": {
+      "type": "",
+      "src": "",
+      "poster": "",
+      "alt": "",
+      "width": 0,
+      "height": 0
+    },
     "links": [
-      {"label": "Explore Kybernaut", "url": "https://gameofyourlife.net", "track": "Project Click", "data": {"project": "kybernaut", "placement": "story"}, "primary": true},
-      {"label": "Read Dan Koe's original article", "url": "https://x.com/thedankoe/status/2010751592346030461", "track": "Source Article Click", "data": {"placement": "story"}}
+      {
+        "label": "Explore Kybernaut",
+        "url": "https://gameofyourlife.net",
+        "track": "Project Click",
+        "data": {
+          "project": "kybernaut",
+          "placement": "story"
+        },
+        "primary": true
+      },
+      {
+        "label": "Read Dan Koe's original article",
+        "url": "https://x.com/thedankoe/status/2010751592346030461",
+        "track": "Source Article Click",
+        "data": {
+          "placement": "story"
+        }
+      }
     ]
   }
 }

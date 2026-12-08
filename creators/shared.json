@@ -5,13 +5,32 @@
     "alternate_name": "Julian Saunders",
     "job_title": "Founder, designer and technologist",
     "description": "Founder, designer and technologist exploring what becomes possible when human imagination meets technology.",
-    "tagline": "The future is ours to design."
+    "tagline": "The future is ours to design.",
+    "avatar": "/creators/jules-headshot.jpg"
   },
   "social": [
-    {"id": "linkedin", "label": "LinkedIn", "url": ""},
-    {"id": "x", "label": "X", "handle": "@juliansaunders", "url": "https://x.com/juliansaunders"},
-    {"id": "instagram", "label": "Instagram", "handle": "@juliansaunders", "url": "https://instagram.com/juliansaunders"},
-    {"id": "youtube", "label": "YouTube", "url": ""}
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/juliandhsaunders"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "handle": "@juliansaunders",
+      "url": "https://x.com/juliansaunders"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "handle": "@juliansaunders",
+      "url": "https://instagram.com/juliansaunders"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "url": ""
+    }
   ],
   "philosophy": {
     "eyebrow": "Intentional Progress",
@@ -23,27 +42,62 @@
       "Through the businesses I build, the products I design and the ideas I share, I explore what becomes possible when human creativity leads and technology enables."
     ],
     "close": "The future is ours to design.",
-    "cta": {"label": "Explore my philosophy", "url": "/manifesto"}
+    "cta": {
+      "label": "Explore my philosophy",
+      "url": "/manifesto"
+    }
   },
   "projects": {
     "title": "What else am I creating?",
     "intro": "is one of several projects through which I'm exploring the relationship between human imagination, design and technology.",
     "items": [
-      {"id": "sonaverse", "name": "Sonaverse", "featured": true, "color": "#8e7dff", "mark": "squircle",
-       "desc": "Making human knowledge, experience and individuality accessible through conversation.",
-       "url": "https://sonaverse.ai", "image": ""},
-      {"id": "love-sunny", "name": "Love Sunny", "color": "#ffb340", "mark": "circle",
-       "desc": "Reimagining how people meet and form meaningful relationships through intelligent matchmaking.",
-       "url": "https://lovesunny.me", "image": ""},
-      {"id": "hummo", "name": "Hummo", "color": "#1d8a3a", "mark": "pill",
-       "desc": "An iPhone voice recording application designed to give people the confidence that their thoughts, conversations and moments of inspiration will never be unnecessarily lost.",
-       "status": "In development", "url": "", "image": ""},
-      {"id": "mktgxploit", "name": "mktgXploit", "color": "#2997ff", "mark": "square",
-       "desc": "Exploring the extraordinary opportunities artificial intelligence presents for marketing professionals.",
-       "url": "https://marketingexploit.com", "image": ""},
-      {"id": "kybernaut", "name": "Kybernaut", "color": "#c4264f", "mark": "ring",
-       "desc": "Kybernaut turns the ideas in Dan Koe's article about consciously redesigning your life into an experience you can play.",
-       "url": "https://gameofyourlife.net", "image": ""}
+      {
+        "id": "sonaverse",
+        "name": "Sonaverse",
+        "featured": true,
+        "color": "#8e7dff",
+        "mark": "squircle",
+        "desc": "Making human knowledge, experience and individuality accessible through conversation.",
+        "url": "https://sonaverse.ai",
+        "image": ""
+      },
+      {
+        "id": "love-sunny",
+        "name": "Love Sunny",
+        "color": "#ffb340",
+        "mark": "circle",
+        "desc": "Reimagining how people meet and form meaningful relationships through intelligent matchmaking.",
+        "url": "https://lovesunny.me",
+        "image": ""
+      },
+      {
+        "id": "hummo",
+        "name": "Hummo",
+        "color": "#1d8a3a",
+        "mark": "pill",
+        "desc": "An iPhone voice recording application designed to give people the confidence that their thoughts, conversations and moments of inspiration will never be unnecessarily lost.",
+        "status": "In development",
+        "url": "",
+        "image": ""
+      },
+      {
+        "id": "mktgxploit",
+        "name": "mktgXploit",
+        "color": "#2997ff",
+        "mark": "square",
+        "desc": "Exploring the extraordinary opportunities artificial intelligence presents for marketing professionals.",
+        "url": "https://marketingexploit.com",
+        "image": ""
+      },
+      {
+        "id": "kybernaut",
+        "name": "Kybernaut",
+        "color": "#c4264f",
+        "mark": "ring",
+        "desc": "Kybernaut turns the ideas in Dan Koe's article about consciously redesigning your life into an experience you can play.",
+        "url": "https://gameofyourlife.net",
+        "image": ""
+      }
     ]
   },
   "follow": {
@@ -66,8 +120,17 @@
       "Combining strategic vision, creative direction, commercial thinking, design and AI-enabled engineering, I turn ambitious ideas into tangible commercial opportunities."
     ],
     "close": "From the first question to the working product.",
-    "capabilities": ["Strategic vision", "Creative direction", "Commercial thinking", "Design", "AI-enabled engineering"],
-    "cta": {"label": "Let's explore what's possible", "url": "/working-together"}
+    "capabilities": [
+      "Strategic vision",
+      "Creative direction",
+      "Commercial thinking",
+      "Design",
+      "AI-enabled engineering"
+    ],
+    "cta": {
+      "label": "Let's explore what's possible",
+      "url": "https://daringexploit.com"
+    }
   },
   "sona": {
     "url": "",
@@ -76,6 +139,6 @@
     "cta": "Talk to my sona"
   },
   "footer": {
-    "contact_url": "/working-together"
+    "contact_url": "https://daringexploit.com"
   }
 }

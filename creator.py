@@ -233,7 +233,7 @@ def commercial(s):
 </div>
 </div>
 <p class="co-close">{e(co["close"])}</p>
-<p class="actions"><a class="btn btn-light" {link_attrs(co["cta"]["url"])}{track('Enquiry Start', placement='commercial')}>{e(co["cta"]["label"])} <span aria-hidden="true">›</span></a></p>
+<p class="actions"><a class="btn btn-light" {link_attrs(co["cta"]["url"])}{track('Enquiry Start', placement='commercial')}>{e(co["cta"]["label"])} <span aria-hidden="true">{'↗' if ext(co['cta']['url']) else '›'}</span></a></p>
 </div>
 </section>'''
 
@@ -392,7 +392,7 @@ a:hover{text-decoration:underline}
 
 @media (max-width:860px){
  .intro.has-portrait .intro-grid,.feature.has-shot,.follow-grid,.co-grid{grid-template-columns:1fr}
- .intro.has-portrait .portrait{order:-1;max-width:420px}
+ .intro.has-portrait .portrait{max-width:480px}
 }
 @media (max-width:600px){
  .wrap{padding:0 20px}
@@ -439,8 +439,9 @@ def structured(c, s):
         'url': site + '/', 'jobTitle': idn['job_title'], 'description': idn['description'],
         'sameAs': [x['url'] for x in socials(s)],
     }
-    if (c['intro'].get('portrait') or {}).get('src'):
-        person['image'] = site + c['intro']['portrait']['src']
+    images = [site + x for x in [idn.get('avatar'), (c['intro'].get('portrait') or {}).get('src')] if x]
+    if images:
+        person['image'] = images if len(images) > 1 else images[0]
     data = {
         '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': url, 'url': url,
         'name': c['seo']['title'], 'description': c['seo']['description'], 'inLanguage': 'en-GB',
