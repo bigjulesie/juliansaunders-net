@@ -10,7 +10,7 @@ The product's introduction, story and imagery come from creators/<slug>.json.
 Anything that is not yet working is left out rather than shown inactive:
 - a social profile with an empty "url" is not listed
 - the subscription form appears only once shared.json "subscribe.action" is set
-- the sona section appears only once shared.json "sona.url" is set
+- the sona section appears only on a page whose config sets "sona": true (the home page carries it already)
 - a portrait, story media or project image appears only once its "src"/"image" is set
 Needs no other files: the page stands on its own (fonts, wordmarks in /brand, images in /creators/<slug>/).
 """
@@ -239,17 +239,32 @@ def commercial(s):
 </section>'''
 
 
-def sona(s):
-    so = s['sona']
-    if not so.get('url'):
+def sona_embed(s, placement, title=None, body=None, heading_id='so-title', tag='h2'):
+    """Jules's Sonaverse sona as an inline conversation. Shared by the home page and any creator page that opts in."""
+    so = s['sona']; em = so.get('embed') or {}
+    if not em.get('id'):
         return ''
-    return f'''<section class="sona" aria-labelledby="so-title">
-<div class="wrap">
-<h2 id="so-title" class="h2">{e(so["title"])}</h2>
-<p class="lede narrow">{e(so["body"])}</p>
-<p class="actions"><a class="btn" {link_attrs(so["url"])}{track('Sona Start', placement='sona')}>{e(so["cta"])}</a></p>
-</div>
-</section>'''
+    return f'''<div class="sona-block" data-sona-placement="{e(placement)}">
+<{tag} id="{heading_id}" class="sona-title">{e(title or so["title"])}</{tag}>
+<p class="sona-body">{e(body or so["body"])}</p>
+<div class="sona-frame"><div data-sonaverse-inline></div></div>
+<script src="{e(em["script"])}" data-sona="{e(em["id"])}" async></script>
+</div>'''
+
+
+SONA_CSS = '''
+.sona-block{max-width:880px;margin:0 auto;text-align:center}
+.sona-title{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:#1d1d1f;text-wrap:balance}
+.sona-body{margin:20px auto 0;max-width:600px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:#6e6e73}
+.sona-frame{margin-top:40px;text-align:left;min-height:120px}
+'''
+
+
+def sona(c, s):
+    if not c.get('sona'):
+        return ''
+    block = sona_embed(s, c['slug'])
+    return f'<section class="sona" aria-labelledby="so-title"><div class="wrap">{block}</div></section>' if block else ''
 
 
 def footer(c, s):
@@ -375,9 +390,7 @@ a:hover{text-decoration:underline}
 .co-close{margin:64px 0 0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.03em;font-weight:700;color:#a1a1a6}
 
 /* 7 sona */
-.sona{padding:120px 0;text-align:center}
-.sona .h2,.sona .lede{margin-left:auto;margin-right:auto}
-.sona .actions{justify-content:center}
+.sona{padding:120px 0;border-top:1px solid #d2d2d7}
 
 /* 8 footer */
 .foot{padding:72px 0 32px;background:#f5f5f7;color:#424245;font-size:15px}
@@ -423,6 +436,11 @@ var page=document.documentElement.dataset.page;
 function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
 var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
+document.querySelectorAll('[data-sona-placement]').forEach(function(el){var pl=el.dataset.sonaPlacement,seen=0,started=0;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(!seen&&es[0].isIntersecting){seen=1;send('Sona View',{placement:pl});io.disconnect()}},{threshold:.4});io.observe(el)}
+function start(){if(!started){started=1;send('Sona Start',{placement:pl})}}
+el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);
+window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&el.contains(a))start()},0)})});
 var f=document.querySelector('[data-subscribe]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
@@ -485,7 +503,7 @@ def head(title, desc, url, og_title, og_desc, og_image, ld=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
-<style>{CSS}</style>
+<style>{CSS}{SONA_CSS}</style>
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}
 </head>'''
 
@@ -496,7 +514,7 @@ def build(slug):
     og_path = f'/creators/{c["slug"]}/og.png'
     og_image = s['site'] + og_path if os.path.exists(OUT + og_path) else ''
     body = '\n'.join(x for x in [
-        header(c), '<main>', intro(c, s), story(c), philosophy(s), projects(c, s), follow(s), commercial(s), sona(s), '</main>', footer(c, s),
+        header(c), '<main>', intro(c, s), story(c), philosophy(s), projects(c, s), follow(s), commercial(s), sona(c, s), '</main>', footer(c, s),
     ] if x)
     doc = f'''<!doctype html>
 <html lang="en-GB" data-page="{e(c["slug"])}">
@@ -525,6 +543,7 @@ def privacy():
 <p>juliansaunders.net does not use cookies, advertising trackers or third-party marketing pixels, and it does not ask you to register for anything.</p>
 <p>To understand which pages are useful, the site uses Vercel Web Analytics. It counts page views and a few anonymous interactions, such as which links are followed, without cookies and without identifying you. It records the page, the referring site, any campaign tags in the link (such as utm_source), and your approximate country, device type, browser and operating system. Visits are not linked across days or across other websites.</p>
 <p>Fonts are served by Google Fonts, which receives your IP address when your browser requests them.</p>
+<p>The home page includes a conversation with my sona, provided by Sonaverse. When it loads, your browser contacts sonaverse.ai, and anything you type or say to the sona is handled by Sonaverse under its own policy.</p>
 <p>Links to other sites, including Kybernaut, Sonaverse, Daring Exploit and social networks, are governed by those sites' own policies.</p>
 <p>If you have a question about this site and your data, please get in touch through <a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>.</p>
 </div>

@@ -144,7 +144,12 @@
     "url": "",
     "title": "Curious about something?",
     "body": "You can explore my thinking, experience, projects and professional capabilities by having a conversation with my sona.",
-    "cta": "Talk to my sona"
+    "cta": "Talk to my sona",
+    "embed": {
+      "script": "https://sonaverse.ai/embed.js",
+      "id": "emb_2eed2c06ec21342daa311cd4"
+    },
+    "note": "The sona appears on the home page only (Jules, 9 Dec 2026). Creator pages show it only when their own config sets \"sona\": true."
   },
   "footer": {
     "contact_url": "https://daringexploit.com"

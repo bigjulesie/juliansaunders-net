@@ -1,5 +1,7 @@
 """Builds the static site in public/ from the approved design boards (design/*.dc.html)."""
 import re, os, json, html, subprocess
+import creator
+SHARED = creator.load('shared')
 def js(lit): return json.loads(subprocess.run(['node','-e','process.stdout.write(JSON.stringify('+lit+'))'],capture_output=True,text=True,check=True).stdout)
 D = 'design/'
 OUT = 'public/'
@@ -58,7 +60,7 @@ def footer():
 def page(slug, title, desc, css, content, script=''):
     canonical = 'https://juliansaunders.net' + ('/' if slug == 'index' else '/' + slug)
     doc = f'''<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-page="{slug}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,6 +92,7 @@ img{{max-width:100%}}
 <body>
 {content}
 {script}
+{creator.SCRIPT}
 </body>
 </html>
 '''
@@ -114,7 +117,8 @@ s = s.replace('<section style="max-width: 1120px; margin: 0 auto; padding: 72px 
 # Thinking, conversation and newsletter sections: later
 s = cut(s, '<section style="max-width: 1120px; margin: 0 auto; padding: 140px 24px">\n<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">', '</section>')
 s = cut(s, '<section style="max-width: 1120px; margin: 0 auto; padding: 140px 24px 80px">', '</section>')
-s = cut(s, '<section aria-labelledby="curious"', '</section>')
+i = s.index('<section aria-labelledby="curious"'); j = s.index('</section>', i) + len('</section>')
+s = s[:i] + '<section aria-labelledby="sona-home" style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 140px; font-family: Geist, system-ui, sans-serif">' + creator.sona_embed(SHARED, 'home', heading_id='sona-home') + '</section>' + s[j:]
 # venture tiles: buttons open a native dialog
 s = re.sub(r'onClick="\{\{o\.(\w+)\}\}"', r'data-open="\1"', s)
 s = re.sub(r'<sc-if value="\{\{showModal\}\}".*?</sc-if>', '', s, flags=re.S)
@@ -145,7 +149,7 @@ d.querySelector('[data-close]').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close();});
 </script>'''
 s = inject(s, 'home') + dialog
-css = styles(src) + '\ndialog::backdrop{background:rgba(0,0,0,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}\ndialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}'
+css = styles(src) + creator.SONA_CSS + '\ndialog::backdrop{background:rgba(0,0,0,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}\ndialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}'
 page('index', 'Jules Saunders: founder, designer, technologist', 'The future is a design opportunity. Jules Saunders is a founder, designer and technologist exploring what becomes possible when human creativity leads and technology enables.', css, fix(s), script)
 
 # ---------- Building ----------
