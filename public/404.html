@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-page="404">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,5 +66,28 @@ body{margin:0}
 </footer>
 </div>
 
+<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+(function(){
+var q=new URLSearchParams(location.search),k='cp-utm',u={};
+['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(n){if(q.get(n))u[n]=q.get(n)});
+try{if(Object.keys(u).length)sessionStorage.setItem(k,JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem(k)||'{}')}catch(_){}
+var page=document.documentElement.dataset.page;
+function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
+document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
+var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
+document.querySelectorAll('[data-sona-placement]').forEach(function(el){var pl=el.dataset.sonaPlacement,seen=0,started=0;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(!seen&&es[0].isIntersecting){seen=1;send('Sona View',{placement:pl});io.disconnect()}},{threshold:.4});io.observe(el)}
+function start(){if(!started){started=1;send('Sona Start',{placement:pl})}}
+el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);
+window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&el.contains(a))start()},0)})});
+var f=document.querySelector('[data-subscribe]');
+if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
+if(!r.ok)throw 0;send('Email Subscribe',{placement:'follow'});f.reset();msg.textContent='Thank you. Please check your inbox to confirm.'})
+.catch(function(){msg.textContent='Something went wrong. Please try again.'})});
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
