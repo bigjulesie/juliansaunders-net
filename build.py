@@ -45,7 +45,7 @@ def footer():
     s = s.replace('<a href="Thinking.dc.html">Thinking</a>', '').replace('<a href="About.dc.html">About</a>', '')
     s = s.replace('href="https://marketingexploit.com"', 'href="https://marketingexploit.com"')
     s = s.replace('<a href="WorkingTogether.dc.html">Daring Exploit</a>', '<a href="https://daringexploit.com">Daring Exploit</a>')
-    s = s.replace('<a href="Building.dc.html">Hummo</a><a href="Building.dc.html">Game of My Life</a>', '<a href="/building#experiments">Hummo</a><a href="/building#experiments">Game of My Life</a>')
+    s = s.replace('<a href="Building.dc.html">Hummo</a><a href="Building.dc.html">Kybernaut</a>', '<a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a>')
     # drop "Conversation" and "Elsewhere" columns (sona, contact, subscribe, social links: later)
     s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Conversation</p>.*?</div>\s*', '', s, flags=re.S)
     s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Elsewhere</p>.*?</div>\s*', '', s, flags=re.S)
@@ -175,7 +175,7 @@ segs.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.seg;
 segs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 document.querySelectorAll('[data-group]').forEach(g=>g.hidden=!(id==='all'||g.dataset.group===id));}));
 </script>'''
-page('building', 'Building: ventures, products and experiments · Jules Saunders', 'Sonaverse, Love Sunny, mktgXploit, Hummo, Game of My Life and Daring Exploit: the businesses, products and experiments through which Jules Saunders explores what is possible.', css, fix(s), script)
+page('building', 'Building: ventures, products and experiments · Jules Saunders', 'Sonaverse, Love Sunny, mktgXploit, Hummo, Kybernaut and Daring Exploit: the businesses, products and experiments through which Jules Saunders explores what is possible.', css, fix(s), script)
 
 # ---------- Working together ----------
 src = read('WorkingTogether.dc.html'); s = body(src)
