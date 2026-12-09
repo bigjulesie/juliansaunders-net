@@ -54,7 +54,7 @@ def footer():
     social = json.load(open('creators/shared.json', encoding='utf-8'))['social']
     links = ''.join(f'<a href="{html.escape(x["url"])}" rel="me noopener">{html.escape(x["label"])}</a>' for x in social if x.get('url'))
     s = re.sub(r'(<p[^>]*>Elsewhere</p>\s*).*?(\s*</div>)', lambda m: m.group(1) + links + m.group(2), s, count=1, flags=re.S)
-    s = s.replace('<p style="margin: 0"><a href="#">Privacy</a> · Privacy-conscious analytics, no ad tracking.</p>', '<p style="margin: 0"><a href="/privacy">Privacy</a> · No ad tracking.</p>')
+    s = s.replace('<p style="margin: 0"><a href="#">Privacy</a> · Privacy-conscious analytics, no ad tracking.</p>', '<p style="margin: 0"><a href="/privacy">Privacy</a> · No ad tracking. <a href="/privacy#cookies">Cookie settings</a></p>')
     return fix(s)
 
 def page(slug, title, desc, css, content, script=''):

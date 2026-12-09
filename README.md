@@ -22,6 +22,5 @@ Left out until their text and decisions are ready: About, Thinking, Contact, Son
 
 ## Google Analytics
 
-Every page loads Google Tag Manager container `GTM-PMFV3HT3` (`creator.GTM_HEAD`), with Google consent mode:
-advertising storage always denied; analytics cookies on by default (UK statistical-cookie exemption) except in the EEA and Switzerland, where GA gets cookieless pings only. Visitors can turn GA off on `/privacy` (stored in localStorage as `ga-optout`).
+Every page has a small cookie banner (`creator.BANNER`). Google Tag Manager container `GTM-PMFV3HT3` (`creator.GTM_HEAD`) loads only after the visitor accepts; until then nothing from Google loads. The choice is stored in localStorage as `cookie-consent` (`accepted` / `declined`) and can be changed at `/privacy#cookies`. Consent mode defaults are all denied, and advertising storage is never granted.
 The same custom events sent to Vercel are pushed to the `dataLayer` in snake_case (`social_click`, `project_click`, `manifesto_click`, `enquiry_start`, `sona_view`, `sona_start`, `cta_click`, `home_click`, `source_article_click`) with `page`, `placement` and UTM values. GA4 tags and triggers for them are configured in the GTM container, not in this repo.
