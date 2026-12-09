@@ -287,7 +287,7 @@ def footer(c, s):
 <ul role="list">{soc}</ul>
 </nav>
 </div>
-<div class="wrap foot-small"><p>© Jules Saunders. No cookies. No ad tracking.</p></div>
+<div class="wrap foot-small"><p>© Jules Saunders. No ad tracking. <a href="/privacy">Privacy</a> · <a href="/privacy#cookies">Cookie settings</a></p></div>
 </footer>'''
 
 
@@ -402,6 +402,12 @@ a:hover{text-decoration:underline}
 .foot-cols a{color:#424245}
 .foot-cols a:hover{color:#1d1d1f}
 .foot-small{margin-top:56px;font-size:13px;color:#6e6e73}
+.pp-h{margin:48px 0 16px;font-size:24px;letter-spacing:-.02em}
+.pp-optout{margin:28px 0;padding:24px 28px;border-radius:24px;background:#f5f5f7}
+.btn-ghost{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
+.btn-ghost:hover{background:#f5f5f7}
+.pp-optout p{margin:0 0 14px !important;font-weight:600;color:#1d1d1f !important}
+.foot-small a{color:#6e6e73}
 .foot-small p{margin:0;padding-top:20px;border-top:1px solid #d2d2d7}
 
 @media (max-width:860px){
@@ -426,14 +432,31 @@ a:hover{text-decoration:underline}
 # One delegated listener sends custom events to Vercel Web Analytics (cookieless).
 # Every event also carries the visit's utm_source / utm_content so placements inside
 # the product can be compared; Vercel records page views and UTM fields itself.
-SCRIPT = '''<script>
+BANNER = '''<div id="cookie-banner" class="cookie" role="region" aria-label="Cookies" hidden>
+<p>I'd like to use analytics cookies to see which ideas people find useful. <a href="/privacy">More</a></p>
+<div class="cookie-actions"><button type="button" data-consent="declined">Decline</button><button type="button" data-consent="accepted">Accept</button></div>
+</div>
+<style>
+.cookie{position:fixed;z-index:100;left:16px;bottom:16px;max-width:380px;padding:18px 20px;border-radius:22px;background:rgba(29,29,31,.92);color:#f5f5f7;
+backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.45 Geist,system-ui,sans-serif}
+.cookie[hidden]{display:none}
+.cookie p{margin:0}
+.cookie a{color:#f5f5f7;text-decoration:underline;text-underline-offset:2px}
+.cookie-actions{margin-top:14px;display:flex;gap:8px}
+.cookie button{flex:1;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#f5f5f7;font:inherit;font-weight:500;cursor:pointer}
+.cookie button[data-consent="accepted"]{background:#f5f5f7;color:#1d1d1f;border-color:#f5f5f7}
+.cookie button:hover{border-color:#f5f5f7}
+@media (max-width:600px){.cookie{left:12px;right:12px;bottom:12px;max-width:none}}
+</style>'''
+
+SCRIPT = BANNER + '''<script>
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 (function(){
 var q=new URLSearchParams(location.search),k='cp-utm',u={};
 ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(n){if(q.get(n))u[n]=q.get(n)});
 try{if(Object.keys(u).length)sessionStorage.setItem(k,JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem(k)||'{}')}catch(_){}
 var page=document.documentElement.dataset.page;
-function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
+function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d});var g={event:name.toLowerCase().replace(/ /g,'_')};for(var x in d)g[x]=d[x];(window.dataLayer=window.dataLayer||[]).push(g)}
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
 var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
 document.querySelectorAll('[data-sona-placement]').forEach(function(el){var pl=el.dataset.sonaPlacement,seen=0,started=0;
@@ -441,6 +464,16 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function start(){if(!started){started=1;send('Sona Start',{placement:pl})}}
 el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);
 window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&el.contains(a))start()},0)})});
+function getC(){try{return localStorage.getItem('cookie-consent')}catch(_){return null}}
+function setC(v){try{localStorage.setItem('cookie-consent',v)}catch(_){}
+if(v==='accepted'){window.loadGTM()}else{gtag('consent','update',{analytics_storage:'denied'});
+document.cookie.split(';').forEach(function(k){var n=k.split('=')[0].trim();if(/^_ga/.test(n)){document.cookie=n+'=; Max-Age=0; path=/; domain=.'+location.hostname.replace(/^www\\./,'');document.cookie=n+'=; Max-Age=0; path=/'}})}
+var b=document.getElementById('cookie-banner');if(b)b.hidden=true;showState()}
+function showState(){var st=document.querySelector('[data-consent-state]');if(!st)return;var v=getC();
+st.textContent=v==='accepted'?'You have accepted analytics cookies in this browser.':v==='declined'?'You have declined analytics cookies in this browser.':'You have not chosen yet, so no analytics cookies are set.'}
+document.querySelectorAll('[data-consent]').forEach(function(x){x.addEventListener('click',function(){setC(x.dataset.consent)})});
+if(!getC()){var bn=document.getElementById('cookie-banner');if(bn)bn.hidden=false}
+showState();
 var f=document.querySelector('[data-subscribe]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
@@ -449,6 +482,21 @@ if(!r.ok)throw 0;send('Email Subscribe',{placement:'follow'});f.reset();msg.text
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>'''
+
+
+# Google Analytics through Google Tag Manager (GTM-PMFV3HT3).
+# Nothing from Google Tag Manager or Google Analytics loads until the visitor accepts cookies
+# in the banner (stored in localStorage as "cookie-consent": "accepted" or "declined").
+# Consent mode defaults are all denied, and advertising storage is never granted.
+GTM_ID = 'GTM-PMFV3HT3'
+GTM_HEAD = """<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('set','ads_data_redaction',true);
+window.loadGTM=function(){if(window.gtmLoaded)return;window.gtmLoaded=1;gtag('consent','update',{analytics_storage:'granted'});
+dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=%s';document.head.appendChild(j);};
+try{if(localStorage.getItem('cookie-consent')==='accepted')loadGTM()}catch(_){}
+</script>""" % GTM_ID
 
 
 def structured(c, s):
@@ -480,6 +528,7 @@ def head(title, desc, url, og_title, og_desc, og_image, ld=''):
 <meta name="twitter:image" content="{e(og_image)}">'''
     return f'''<head>
 <meta charset="utf-8">
+{GTM_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -540,8 +589,15 @@ def privacy():
 <p class="eyebrow">PRIVACY</p>
 <h1 id="intro-title" class="h2">Privacy policy.</h1>
 <div class="prose" style="margin-top:48px">
-<p>juliansaunders.net does not use cookies, advertising trackers or third-party marketing pixels, and it does not ask you to register for anything.</p>
-<p>To understand which pages are useful, the site uses Vercel Web Analytics. It counts page views and a few anonymous interactions, such as which links are followed, without cookies and without identifying you. It records the page, the referring site, any campaign tags in the link (such as utm_source), and your approximate country, device type, browser and operating system. Visits are not linked across days or across other websites.</p>
+<p>juliansaunders.net does not use advertising trackers or marketing pixels, and it does not ask you to register for anything. It sets analytics cookies only if you accept them.</p>
+<h2 class="pp-h">Analytics</h2>
+<p>If you accept analytics cookies in the banner, the site uses Google Analytics, loaded through Google Tag Manager, for statistics only. It records the pages you visit, the site that sent you, any campaign tags in the link (such as utm_source), which links and sections you use, how long you stay, and your approximate location, device, browser and operating system. Google Analytics stores this using first-party cookies (named _ga and _ga_…) that let it recognise a returning browser for up to two years. Google processes the data on my behalf. Advertising features and advertising cookies are switched off, and the data is not used for advertising or profiling.</p>
+<p>Until you accept, nothing from Google Analytics or Google Tag Manager loads, and no analytics cookies are set. If you decline, that stays the case.</p>
+<p>The site also uses Vercel Web Analytics, which counts visits and link clicks without cookies and without identifying you.</p>
+<p>Your choice is remembered in your browser's local storage, so the banner doesn't keep asking.</p>
+<div class="pp-optout" id="cookies"><p data-consent-state>You have not chosen yet, so no analytics cookies are set.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button" data-consent="accepted">Accept analytics cookies</button><button class="btn btn-ghost" type="button" data-consent="declined">Decline</button></div></div>
+<p>Declining removes any Google Analytics cookies already set. You can also block cookies in your browser settings.</p>
+<h2 class="pp-h">Other services</h2>
 <p>Fonts are served by Google Fonts, which receives your IP address when your browser requests them.</p>
 <p>The home page includes a conversation with my sona, provided by Sonaverse. When it loads, your browser contacts sonaverse.ai, and anything you type or say to the sona is handled by Sonaverse under its own policy.</p>
 <p>Links to other sites, including Kybernaut, Sonaverse, Daring Exploit and social networks, are governed by those sites' own policies.</p>
@@ -551,7 +607,7 @@ def privacy():
     foot = footer(c, s)
     doc = f'''<!doctype html>
 <html lang="en-GB" data-page="privacy">
-{head("Privacy policy · Jules Saunders", "How juliansaunders.net handles analytics and personal data: no cookies, no ad tracking.", url, "Privacy policy", "No cookies. No ad tracking.", "")}
+{head("Privacy policy · Jules Saunders", "How juliansaunders.net uses analytics and handles personal data, and how to turn analytics off.", url, "Privacy policy", "How this site uses analytics, and how to turn it off.", "")}
 <body>
 {header(c)}
 {body}
