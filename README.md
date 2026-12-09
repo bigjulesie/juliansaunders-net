@@ -1,4 +1,4 @@
-# juliansaunders.net
+# julessaunders.com
 
 Static site, first version. Built from the approved design boards in `design/` by `build.py`, which writes the pages into `public/`.
 
@@ -24,3 +24,7 @@ Left out until their text and decisions are ready: About, Thinking, Contact, Son
 
 Every page has a small cookie banner (`creator.BANNER`). Google Tag Manager container `GTM-PMFV3HT3` (`creator.GTM_HEAD`) loads only after the visitor accepts; until then nothing from Google loads. The choice is stored in localStorage as `cookie-consent` (`accepted` / `declined`) and can be changed at `/privacy#cookies`. Consent mode defaults are all denied, and advertising storage is never granted.
 The same custom events sent to Vercel are pushed to the `dataLayer` in snake_case (`social_click`, `project_click`, `manifesto_click`, `enquiry_start`, `sona_view`, `sona_start`, `cta_click`, `home_click`, `source_article_click`) with `page`, `placement` and UTM values. GA4 tags and triggers for them are configured in the GTM container, not in this repo.
+
+## Domain
+
+The site lives at https://julessaunders.com. The address is set once, in `creators/shared.json` "site", and flows into canonical URLs, Open Graph tags, structured data, the sharing images, `sitemap.xml` and `robots.txt`. `vercel.json` sends juliansaunders.net, www.juliansaunders.net and www.julessaunders.com to the same path on julessaunders.com with a permanent (308) redirect.

@@ -58,7 +58,7 @@ def footer():
     return fix(s)
 
 def page(slug, title, desc, css, content, script=''):
-    canonical = 'https://juliansaunders.net' + ('/' if slug == 'index' else '/' + slug)
+    canonical = SHARED['site'] + ('/' if slug == 'index' else '/' + slug)
     doc = f'''<!doctype html>
 <html lang="en-GB" data-page="{slug}">
 <head>
@@ -247,3 +247,8 @@ page('404', 'Not found · Jules Saunders', 'This page has not been designed yet.
 
 # ---------- Creator landing pages (/kybernaut, ...) and /privacy ----------
 subprocess.run(['python3', 'creator.py'], check=True)
+
+# sitemap.xml and robots.txt, from the site address in creators/shared.json
+pages = ['/', '/building', '/working-together', '/manifesto'] + ['/' + f[:-5] for f in sorted(os.listdir('creators')) if f.endswith('.json') and f != 'shared.json'] + ['/privacy']
+open(OUT + 'sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SHARED["site"]}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
+open(OUT + 'robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {SHARED["site"]}/sitemap.xml\n')

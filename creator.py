@@ -589,7 +589,7 @@ def privacy():
 <p class="eyebrow">PRIVACY</p>
 <h1 id="intro-title" class="h2">Privacy policy.</h1>
 <div class="prose" style="margin-top:48px">
-<p>juliansaunders.net does not use advertising trackers or marketing pixels, and it does not ask you to register for anything. It sets analytics cookies only if you accept them.</p>
+<p>This site does not use advertising trackers or marketing pixels, and it does not ask you to register for anything. It sets analytics cookies only if you accept them.</p>
 <h2 class="pp-h">Analytics</h2>
 <p>If you accept analytics cookies in the banner, the site uses Google Analytics, loaded through Google Tag Manager, for statistics only. It records the pages you visit, the site that sent you, any campaign tags in the link (such as utm_source), which links and sections you use, how long you stay, and your approximate location, device, browser and operating system. Google Analytics stores this using first-party cookies (named _ga and _ga_…) that let it recognise a returning browser for up to two years. Google processes the data on my behalf. Advertising features and advertising cookies are switched off, and the data is not used for advertising or profiling.</p>
 <p>Until you accept, nothing from Google Analytics or Google Tag Manager loads, and no analytics cookies are set. If you decline, that stays the case.</p>
@@ -607,7 +607,7 @@ def privacy():
     foot = footer(c, s)
     doc = f'''<!doctype html>
 <html lang="en-GB" data-page="privacy">
-{head("Privacy policy · Jules Saunders", "How juliansaunders.net uses analytics and handles personal data, and how to turn analytics off.", url, "Privacy policy", "How this site uses analytics, and how to turn it off.", "")}
+{head("Privacy policy · Jules Saunders", "How this site uses analytics and handles personal data, and how to turn analytics off.", url, "Privacy policy", "How this site uses analytics, and how to turn it off.", "")}
 <body>
 {header(c)}
 {body}
