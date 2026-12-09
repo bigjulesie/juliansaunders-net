@@ -48,8 +48,11 @@ def footer():
     s = s.replace('<a href="Building.dc.html">Hummo</a><a href="Building.dc.html">Kybernaut</a>', '<a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a>')
     # drop "Conversation" and "Elsewhere" columns (sona, contact, subscribe, social links: later)
     s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Conversation</p>.*?</div>\s*', '', s, flags=re.S)
-    s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Elsewhere</p>.*?</div>\s*', '', s, flags=re.S)
-    s = s.replace('<p style="margin: 0"><a href="#">Privacy</a> · Privacy-conscious analytics, no ad tracking.</p>', '<p style="margin: 0">No cookies. No ad tracking.</p>')
+    # "Elsewhere": social profiles from creators/shared.json, so every page lists the same channels
+    social = json.load(open('creators/shared.json', encoding='utf-8'))['social']
+    links = ''.join(f'<a href="{html.escape(x["url"])}" rel="me noopener">{html.escape(x["label"])}</a>' for x in social if x.get('url'))
+    s = re.sub(r'(<p[^>]*>Elsewhere</p>\s*).*?(\s*</div>)', lambda m: m.group(1) + links + m.group(2), s, count=1, flags=re.S)
+    s = s.replace('<p style="margin: 0"><a href="#">Privacy</a> · Privacy-conscious analytics, no ad tracking.</p>', '<p style="margin: 0"><a href="/privacy">Privacy</a> · No cookies. No ad tracking.</p>')
     return fix(s)
 
 def page(slug, title, desc, css, content, script=''):

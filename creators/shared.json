@@ -10,26 +10,34 @@
   },
   "social": [
     {
-      "id": "linkedin",
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/juliandhsaunders"
-    },
-    {
       "id": "x",
       "label": "X",
       "handle": "@juliansaunders",
       "url": "https://x.com/juliansaunders"
     },
     {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "juliandhsaunders",
+      "url": "https://www.linkedin.com/in/juliandhsaunders"
+    },
+    {
+      "id": "substack",
+      "label": "Substack",
+      "handle": "@julessaunders",
+      "url": "https://substack.com/@julessaunders"
+    },
+    {
       "id": "instagram",
       "label": "Instagram",
-      "handle": "@juliansaunders",
-      "url": "https://instagram.com/juliansaunders"
+      "handle": "@julessaundersstudio",
+      "url": "https://www.instagram.com/julessaundersstudio"
     },
     {
       "id": "youtube",
       "label": "YouTube",
-      "url": ""
+      "handle": "@juliansaundersstudio",
+      "url": "https://www.youtube.com/@juliansaundersstudio"
     }
   ],
   "philosophy": {
