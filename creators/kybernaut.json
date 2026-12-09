@@ -1,0 +1,64 @@
+{
+  "slug": "kybernaut",
+  "product": "kybernaut",
+  "product_name": "Kybernaut",
+  "product_url": "https://gameofyourlife.net",
+  "seo": {
+    "title": "Jules Saunders — The Creator Behind Kybernaut",
+    "description": "Meet Jules Saunders, the founder, designer and technologist behind Kybernaut. Exploring how human imagination, design and technology can shape our future.",
+    "og_title": "The future is a design opportunity.",
+    "og_description": "Meet the creator behind Kybernaut and discover what else he's imagining, designing and building."
+  },
+  "intro": {
+    "eyebrow": "The person behind Kybernaut",
+    "title": "The future is a",
+    "title_accent": "design opportunity.",
+    "body": "I'm Jules Saunders. A founder, designer and technologist with a lifelong fascination for what becomes possible when human imagination meets technology.",
+    "kicker": "I don't just think about the future. I enjoy building it.",
+    "portrait": {
+      "src": "/creators/kybernaut/portrait.jpg",
+      "alt": "Jules Saunders speaking on stage",
+      "width": 792,
+      "height": 990
+    }
+  },
+  "story": {
+    "eyebrow": "Why I created Kybernaut",
+    "title": "What if an idea could become",
+    "title_soft": "an experience?",
+    "body": [
+      "When I read Dan Koe's article about consciously redesigning your life, I wondered what would happen if its ideas could be experienced rather than simply read.",
+      "Kybernaut is an exploration of that possibility.",
+      "It is also an expression of something I believe passionately: that we have far more power to shape our futures than we realise.",
+      "Artificial intelligence is giving individuals extraordinary new creative capabilities. What matters is the imagination, vision and judgement we bring to them."
+    ],
+    "media": {
+      "type": "",
+      "src": "",
+      "poster": "",
+      "alt": "",
+      "width": 0,
+      "height": 0
+    },
+    "links": [
+      {
+        "label": "Explore Kybernaut",
+        "url": "https://gameofyourlife.net",
+        "track": "Project Click",
+        "data": {
+          "project": "kybernaut",
+          "placement": "story"
+        },
+        "primary": true
+      },
+      {
+        "label": "Read Dan Koe's original article",
+        "url": "https://x.com/thedankoe/status/2010751592346030461",
+        "track": "Source Article Click",
+        "data": {
+          "placement": "story"
+        }
+      }
+    ]
+  }
+}

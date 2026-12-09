@@ -1,0 +1,152 @@
+{
+  "site": "https://juliansaunders.net",
+  "identity": {
+    "name": "Jules Saunders",
+    "alternate_name": "Julian Saunders",
+    "job_title": "Founder, designer and technologist",
+    "description": "Founder, designer and technologist exploring what becomes possible when human imagination meets technology.",
+    "tagline": "The future is ours to design.",
+    "avatar": "/creators/jules-headshot.jpg"
+  },
+  "social": [
+    {
+      "id": "x",
+      "label": "X",
+      "handle": "@juliansaunders",
+      "url": "https://x.com/juliansaunders"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "juliandhsaunders",
+      "url": "https://www.linkedin.com/in/juliandhsaunders"
+    },
+    {
+      "id": "substack",
+      "label": "Substack",
+      "handle": "@julessaunders",
+      "url": "https://substack.com/@julessaunders"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "handle": "@julessaundersstudio",
+      "url": "https://www.instagram.com/julessaundersstudio"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "handle": "@juliansaundersstudio",
+      "url": "https://www.youtube.com/@juliansaundersstudio"
+    }
+  ],
+  "philosophy": {
+    "eyebrow": "Intentional Progress",
+    "title": "Change is inevitable.",
+    "title_soft": "Progress is not.",
+    "lead": "Technology is transforming what is possible, but human imagination, vision and judgement must determine what we make of it.",
+    "body": [
+      "I believe design, in its fullest sense, is the conscious process of imagining a more desirable future and giving it form.",
+      "Through the businesses I build, the products I design and the ideas I share, I explore what becomes possible when human creativity leads and technology enables."
+    ],
+    "close": "The future is ours to design.",
+    "cta": {
+      "label": "Explore my philosophy",
+      "url": "/manifesto"
+    }
+  },
+  "projects": {
+    "title": "What else am I creating?",
+    "intro": "is one of several projects through which I'm exploring the relationship between human imagination, design and technology.",
+    "items": [
+      {
+        "id": "sonaverse",
+        "name": "Sonaverse",
+        "featured": true,
+        "color": "#8e7dff",
+        "mark": "squircle",
+        "desc": "Making human knowledge, experience and individuality accessible through conversation.",
+        "url": "https://sonaverse.ai",
+        "image": ""
+      },
+      {
+        "id": "love-sunny",
+        "name": "Love Sunny",
+        "color": "#ffb340",
+        "mark": "circle",
+        "desc": "Reimagining how people meet and form meaningful relationships through intelligent matchmaking.",
+        "url": "https://lovesunny.me",
+        "image": ""
+      },
+      {
+        "id": "hummo",
+        "name": "Hummo",
+        "color": "#1d8a3a",
+        "mark": "pill",
+        "desc": "An iPhone voice recording application designed to give people the confidence that their thoughts, conversations and moments of inspiration will never be unnecessarily lost.",
+        "status": "In development",
+        "url": "",
+        "image": ""
+      },
+      {
+        "id": "mktgxploit",
+        "name": "mktgXploit",
+        "color": "#2997ff",
+        "mark": "square",
+        "desc": "Exploring the extraordinary opportunities artificial intelligence presents for marketing professionals.",
+        "url": "https://marketingexploit.com",
+        "image": ""
+      },
+      {
+        "id": "kybernaut",
+        "name": "Kybernaut",
+        "color": "#c4264f",
+        "mark": "ring",
+        "desc": "Kybernaut turns the ideas in Dan Koe's article about consciously redesigning your life into an experience you can play.",
+        "url": "https://gameofyourlife.net",
+        "image": ""
+      }
+    ]
+  },
+  "follow": {
+    "title": "Follow my thinking.",
+    "body": "I share ideas about design, human creativity, artificial intelligence and the future we're creating, alongside the experiences and lessons of building new products.",
+    "soft": "Not simply what technology can do, but what we should do with it."
+  },
+  "subscribe": {
+    "action": "",
+    "name": "Intentional Progress",
+    "body": "Occasional thoughts on the future, what we could create and how we might get there.",
+    "support": "Original thinking, interesting experiments and new possibilities.",
+    "cta": "Subscribe"
+  },
+  "commercial": {
+    "eyebrow": "Daring Exploit",
+    "title": "What could your business become?",
+    "body": [
+      "Through Daring Exploit, I help established organisations reimagine their products, services and customer experiences in light of what technology now makes possible.",
+      "Combining strategic vision, creative direction, commercial thinking, design and AI-enabled engineering, I turn ambitious ideas into tangible commercial opportunities."
+    ],
+    "close": "From the first question to the working product.",
+    "capabilities": [
+      "Strategic vision",
+      "Creative direction",
+      "Commercial thinking",
+      "Design",
+      "AI-enabled engineering"
+    ],
+    "cta": {
+      "label": "Let's explore what's possible",
+      "url": "https://daringexploit.com"
+    }
+  },
+  "sona": {
+    "url": "",
+    "title": "Curious about something?",
+    "body": "You can explore my thinking, experience, projects and professional capabilities by having a conversation with my sona.",
+    "cta": "Talk to my sona"
+  },
+  "footer": {
+    "contact_url": "https://daringexploit.com"
+  }
+}

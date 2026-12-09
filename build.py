@@ -45,11 +45,14 @@ def footer():
     s = s.replace('<a href="Thinking.dc.html">Thinking</a>', '').replace('<a href="About.dc.html">About</a>', '')
     s = s.replace('href="https://marketingexploit.com"', 'href="https://marketingexploit.com"')
     s = s.replace('<a href="WorkingTogether.dc.html">Daring Exploit</a>', '<a href="https://daringexploit.com">Daring Exploit</a>')
-    s = s.replace('<a href="Building.dc.html">Hummo</a><a href="Building.dc.html">Game of My Life</a>', '<a href="/building#experiments">Hummo</a><a href="/building#experiments">Game of My Life</a>')
+    s = s.replace('<a href="Building.dc.html">Hummo</a><a href="Building.dc.html">Kybernaut</a>', '<a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a>')
     # drop "Conversation" and "Elsewhere" columns (sona, contact, subscribe, social links: later)
     s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Conversation</p>.*?</div>\s*', '', s, flags=re.S)
-    s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Elsewhere</p>.*?</div>\s*', '', s, flags=re.S)
-    s = s.replace('<p style="margin: 0"><a href="#">Privacy</a> · Privacy-conscious analytics, no ad tracking.</p>', '<p style="margin: 0">No cookies. No ad tracking.</p>')
+    # "Elsewhere": social profiles from creators/shared.json, so every page lists the same channels
+    social = json.load(open('creators/shared.json', encoding='utf-8'))['social']
+    links = ''.join(f'<a href="{html.escape(x["url"])}" rel="me noopener">{html.escape(x["label"])}</a>' for x in social if x.get('url'))
+    s = re.sub(r'(<p[^>]*>Elsewhere</p>\s*).*?(\s*</div>)', lambda m: m.group(1) + links + m.group(2), s, count=1, flags=re.S)
+    s = s.replace('<p style="margin: 0"><a href="#">Privacy</a> · Privacy-conscious analytics, no ad tracking.</p>', '<p style="margin: 0"><a href="/privacy">Privacy</a> · No cookies. No ad tracking.</p>')
     return fix(s)
 
 def page(slug, title, desc, css, content, script=''):
@@ -175,7 +178,7 @@ segs.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.seg;
 segs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 document.querySelectorAll('[data-group]').forEach(g=>g.hidden=!(id==='all'||g.dataset.group===id));}));
 </script>'''
-page('building', 'Building: ventures, products and experiments · Jules Saunders', 'Sonaverse, Love Sunny, mktgXploit, Hummo, Game of My Life and Daring Exploit: the businesses, products and experiments through which Jules Saunders explores what is possible.', css, fix(s), script)
+page('building', 'Building: ventures, products and experiments · Jules Saunders', 'Sonaverse, Love Sunny, mktgXploit, Hummo, Kybernaut and Daring Exploit: the businesses, products and experiments through which Jules Saunders explores what is possible.', css, fix(s), script)
 
 # ---------- Working together ----------
 src = read('WorkingTogether.dc.html'); s = body(src)
@@ -236,3 +239,6 @@ page('manifesto', 'Manifesto: the future is a design opportunity · Jules Saunde
 s = inject('<main style="max-width: 1120px; margin: 0 auto; padding: 160px 24px; font-family: Geist, system-ui, sans-serif; color: #1d1d1f"><p style="margin: 0 0 24px; font-family: \'Geist Mono\', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">404</p><h1 style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.05em; font-weight: 700">Not designed yet. <span style="color: #86868b">But it might be soon.</span></h1><p style="margin: 40px 0 0; font-size: 21px"><a href="/" style="color: #0066cc; text-decoration: none">Back to the home page ›</a></p></main><div style="font-family: Geist, system-ui, sans-serif"><dc-import name="Footer"></dc-import></div>', '')
 s = '<div style="font-family: Geist, system-ui, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased">' + nav('') + '</div>' + s.split('</main>',1)[0].split('<main',1)[0] + '<main' + s.split('<main',1)[1]
 page('404', 'Not found · Jules Saunders', 'This page has not been designed yet.', 'body{margin:0}', fix(s))
+
+# ---------- Creator landing pages (/kybernaut, ...) and /privacy ----------
+subprocess.run(['python3', 'creator.py'], check=True)
