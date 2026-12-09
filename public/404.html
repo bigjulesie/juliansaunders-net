@@ -2,6 +2,14 @@
 <html lang="en-GB" data-page="404">
 <head>
 <meta charset="utf-8">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var gaOff=false;try{gaOff=localStorage.getItem('ga-optout')==='1'}catch(_){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH"]});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:gaOff?'denied':'granted'});
+gtag('set','ads_data_redaction',true);
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PMFV3HT3');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found · Jules Saunders</title>
 <meta name="description" content="This page has not been designed yet.">
@@ -60,7 +68,7 @@ body{margin:0}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #d2d2d7; font-size: 12px">
 <p style="margin: 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="226" height="34" style="display: block; height: 34px; width: auto"><span>© 2026. Designed with intention.</span></p>
-<p style="margin: 0"><a href="/privacy">Privacy</a> · No cookies. No ad tracking.</p>
+<p style="margin: 0"><a href="/privacy">Privacy</a> · No ad tracking.</p>
 </div>
 </div>
 </footer>
@@ -73,7 +81,7 @@ var q=new URLSearchParams(location.search),k='cp-utm',u={};
 ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(n){if(q.get(n))u[n]=q.get(n)});
 try{if(Object.keys(u).length)sessionStorage.setItem(k,JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem(k)||'{}')}catch(_){}
 var page=document.documentElement.dataset.page;
-function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
+function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d});var g={event:name.toLowerCase().replace(/ /g,'_')};for(var x in d)g[x]=d[x];(window.dataLayer=window.dataLayer||[]).push(g)}
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
 var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
 document.querySelectorAll('[data-sona-placement]').forEach(function(el){var pl=el.dataset.sonaPlacement,seen=0,started=0;
@@ -81,6 +89,11 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function start(){if(!started){started=1;send('Sona Start',{placement:pl})}}
 el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);
 window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&el.contains(a))start()},0)})});
+var o=document.querySelector('[data-ga-optout]');
+if(o){var st=o.parentNode.querySelector('[data-ga-state]');function show(){var off=false;try{off=localStorage.getItem('ga-optout')==='1'}catch(_){}
+o.textContent=off?'Turn Google Analytics back on':'Turn off Google Analytics';st.textContent=off?'Google Analytics is off in this browser.':'Google Analytics is on in this browser.'}
+show();o.addEventListener('click',function(){var off=false;try{off=localStorage.getItem('ga-optout')==='1';if(off)localStorage.removeItem('ga-optout');else localStorage.setItem('ga-optout','1')}catch(_){}
+gtag('consent','update',{analytics_storage:off?'granted':'denied'});if(!off){document.cookie.split(';').forEach(function(k){var n=k.split('=')[0].trim();if(/^_ga/.test(n)){document.cookie=n+'=; Max-Age=0; path=/; domain=.'+location.hostname;document.cookie=n+'=; Max-Age=0; path=/'}})}show()})}
 var f=document.querySelector('[data-subscribe]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){

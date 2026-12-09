@@ -19,3 +19,9 @@ Left out until their text and decisions are ready: About, Thinking, Contact, Son
 - Unfinished features stay hidden: a social profile with no `url`, the subscription form until `subscribe.action` is set, the sona section until `sona.url` is set, and any portrait, story media or project image until its path is set. The current product is left out of "other projects" automatically.
 - Sona: `creator.sona_embed()` renders the Sonaverse inline embed (config in `creators/shared.json` "sona.embed"). It is on the home page only; a creator page opts in with `"sona": true`.
 - Analytics: Vercel Web Analytics (cookieless), now on every page. Custom events: `Sona View`, `Sona Start`, `Social Click`, `Project Click`, `Manifesto Click`, `Enquiry Start`, `Email Subscribe`, `Sona Start`, `Source Article Click`, `CTA Click`, `Home Click`, each with `page`, `placement` and the visit's UTM values. Link from Kybernaut placements like `/kybernaut?utm_source=kybernaut&utm_medium=referral&utm_content=creator_note`.
+
+## Google Analytics
+
+Every page loads Google Tag Manager container `GTM-PMFV3HT3` (`creator.GTM_HEAD`), with Google consent mode:
+advertising storage always denied; analytics cookies on by default (UK statistical-cookie exemption) except in the EEA and Switzerland, where GA gets cookieless pings only. Visitors can turn GA off on `/privacy` (stored in localStorage as `ga-optout`).
+The same custom events sent to Vercel are pushed to the `dataLayer` in snake_case (`social_click`, `project_click`, `manifesto_click`, `enquiry_start`, `sona_view`, `sona_start`, `cta_click`, `home_click`, `source_article_click`) with `page`, `placement` and UTM values. GA4 tags and triggers for them are configured in the GTM container, not in this repo.

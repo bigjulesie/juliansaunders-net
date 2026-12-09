@@ -2,6 +2,14 @@
 <html lang="en-GB" data-page="kybernaut">
 <head>
 <meta charset="utf-8">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var gaOff=false;try{gaOff=localStorage.getItem('ga-optout')==='1'}catch(_){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH"]});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:gaOff?'denied':'granted'});
+gtag('set','ads_data_redaction',true);
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PMFV3HT3');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jules Saunders — The Creator Behind Kybernaut</title>
 <meta name="description" content="Meet Jules Saunders, the founder, designer and technologist behind Kybernaut. Exploring how human imagination, design and technology can shape our future.">
@@ -138,6 +146,10 @@ a:hover{text-decoration:underline}
 .foot-cols a{color:#424245}
 .foot-cols a:hover{color:#1d1d1f}
 .foot-small{margin-top:56px;font-size:13px;color:#6e6e73}
+.pp-h{margin:48px 0 16px;font-size:24px;letter-spacing:-.02em}
+.pp-optout{margin:28px 0;padding:24px 28px;border-radius:24px;background:#f5f5f7}
+.pp-optout p{margin:0 0 14px !important;font-weight:600;color:#1d1d1f !important}
+.foot-small a{color:#6e6e73}
 .foot-small p{margin:0;padding-top:20px;border-top:1px solid #d2d2d7}
 
 @media (max-width:860px){
@@ -318,7 +330,7 @@ a:hover{text-decoration:underline}
 <ul role="list"><li><a href="https://x.com/juliansaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;x&quot;, &quot;placement&quot;: &quot;footer&quot;}'>X</a></li><li><a href="https://www.linkedin.com/in/juliandhsaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;linkedin&quot;, &quot;placement&quot;: &quot;footer&quot;}'>LinkedIn</a></li><li><a href="https://substack.com/@julessaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;substack&quot;, &quot;placement&quot;: &quot;footer&quot;}'>Substack</a></li><li><a href="https://www.instagram.com/julessaundersstudio" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;instagram&quot;, &quot;placement&quot;: &quot;footer&quot;}'>Instagram</a></li><li><a href="https://www.youtube.com/@juliansaundersstudio" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;youtube&quot;, &quot;placement&quot;: &quot;footer&quot;}'>YouTube</a></li></ul>
 </nav>
 </div>
-<div class="wrap foot-small"><p>© Jules Saunders. No cookies. No ad tracking.</p></div>
+<div class="wrap foot-small"><p>© Jules Saunders. No ad tracking. <a href="/privacy">Privacy</a></p></div>
 </footer>
 <script>
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
@@ -327,7 +339,7 @@ var q=new URLSearchParams(location.search),k='cp-utm',u={};
 ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(n){if(q.get(n))u[n]=q.get(n)});
 try{if(Object.keys(u).length)sessionStorage.setItem(k,JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem(k)||'{}')}catch(_){}
 var page=document.documentElement.dataset.page;
-function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
+function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d});var g={event:name.toLowerCase().replace(/ /g,'_')};for(var x in d)g[x]=d[x];(window.dataLayer=window.dataLayer||[]).push(g)}
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
 var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
 document.querySelectorAll('[data-sona-placement]').forEach(function(el){var pl=el.dataset.sonaPlacement,seen=0,started=0;
@@ -335,6 +347,11 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function start(){if(!started){started=1;send('Sona Start',{placement:pl})}}
 el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);
 window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&el.contains(a))start()},0)})});
+var o=document.querySelector('[data-ga-optout]');
+if(o){var st=o.parentNode.querySelector('[data-ga-state]');function show(){var off=false;try{off=localStorage.getItem('ga-optout')==='1'}catch(_){}
+o.textContent=off?'Turn Google Analytics back on':'Turn off Google Analytics';st.textContent=off?'Google Analytics is off in this browser.':'Google Analytics is on in this browser.'}
+show();o.addEventListener('click',function(){var off=false;try{off=localStorage.getItem('ga-optout')==='1';if(off)localStorage.removeItem('ga-optout');else localStorage.setItem('ga-optout','1')}catch(_){}
+gtag('consent','update',{analytics_storage:off?'granted':'denied'});if(!off){document.cookie.split(';').forEach(function(k){var n=k.split('=')[0].trim();if(/^_ga/.test(n)){document.cookie=n+'=; Max-Age=0; path=/; domain=.'+location.hostname;document.cookie=n+'=; Max-Age=0; path=/'}})}show()})}
 var f=document.querySelector('[data-subscribe]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){

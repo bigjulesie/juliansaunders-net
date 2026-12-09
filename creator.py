@@ -287,7 +287,7 @@ def footer(c, s):
 <ul role="list">{soc}</ul>
 </nav>
 </div>
-<div class="wrap foot-small"><p>© Jules Saunders. No cookies. No ad tracking.</p></div>
+<div class="wrap foot-small"><p>© Jules Saunders. No ad tracking. <a href="/privacy">Privacy</a></p></div>
 </footer>'''
 
 
@@ -402,6 +402,10 @@ a:hover{text-decoration:underline}
 .foot-cols a{color:#424245}
 .foot-cols a:hover{color:#1d1d1f}
 .foot-small{margin-top:56px;font-size:13px;color:#6e6e73}
+.pp-h{margin:48px 0 16px;font-size:24px;letter-spacing:-.02em}
+.pp-optout{margin:28px 0;padding:24px 28px;border-radius:24px;background:#f5f5f7}
+.pp-optout p{margin:0 0 14px !important;font-weight:600;color:#1d1d1f !important}
+.foot-small a{color:#6e6e73}
 .foot-small p{margin:0;padding-top:20px;border-top:1px solid #d2d2d7}
 
 @media (max-width:860px){
@@ -433,7 +437,7 @@ var q=new URLSearchParams(location.search),k='cp-utm',u={};
 ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(n){if(q.get(n))u[n]=q.get(n)});
 try{if(Object.keys(u).length)sessionStorage.setItem(k,JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem(k)||'{}')}catch(_){}
 var page=document.documentElement.dataset.page;
-function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d})}
+function send(name,data){var d={page:page};for(var n in u)d[n]=u[n];for(var m in data)d[m]=data[m];window.va('event',{name:name,data:d});var g={event:name.toLowerCase().replace(/ /g,'_')};for(var x in d)g[x]=d[x];(window.dataLayer=window.dataLayer||[]).push(g)}
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-track]');if(!a)return;
 var d={};try{d=JSON.parse(a.dataset.trackData||'{}')}catch(_){}send(a.dataset.track,d)});
 document.querySelectorAll('[data-sona-placement]').forEach(function(el){var pl=el.dataset.sonaPlacement,seen=0,started=0;
@@ -441,6 +445,11 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function start(){if(!started){started=1;send('Sona Start',{placement:pl})}}
 el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);
 window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&el.contains(a))start()},0)})});
+var o=document.querySelector('[data-ga-optout]');
+if(o){var st=o.parentNode.querySelector('[data-ga-state]');function show(){var off=false;try{off=localStorage.getItem('ga-optout')==='1'}catch(_){}
+o.textContent=off?'Turn Google Analytics back on':'Turn off Google Analytics';st.textContent=off?'Google Analytics is off in this browser.':'Google Analytics is on in this browser.'}
+show();o.addEventListener('click',function(){var off=false;try{off=localStorage.getItem('ga-optout')==='1';if(off)localStorage.removeItem('ga-optout');else localStorage.setItem('ga-optout','1')}catch(_){}
+gtag('consent','update',{analytics_storage:off?'granted':'denied'});if(!off){document.cookie.split(';').forEach(function(k){var n=k.split('=')[0].trim();if(/^_ga/.test(n)){document.cookie=n+'=; Max-Age=0; path=/; domain=.'+location.hostname;document.cookie=n+'=; Max-Age=0; path=/'}})}show()})}
 var f=document.querySelector('[data-subscribe]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var msg=f.querySelector('.sub-msg');
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
@@ -449,6 +458,22 @@ if(!r.ok)throw 0;send('Email Subscribe',{placement:'follow'});f.reset();msg.text
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>'''
+
+
+# Google Analytics through Google Tag Manager (GTM-PMFV3HT3), statistics only.
+# Consent mode: advertising storage is always denied. Analytics cookies are allowed by default
+# (UK statistical-cookie exemption, with the opt-out on /privacy) except for visitors in the
+# EEA and Switzerland, where analytics_storage stays denied and GA receives cookieless pings only.
+GTM_ID = 'GTM-PMFV3HT3'
+EEA = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','CH']
+GTM_HEAD = """<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var gaOff=false;try{gaOff=localStorage.getItem('ga-optout')==='1'}catch(_){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:%s});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:gaOff?'denied':'granted'});
+gtag('set','ads_data_redaction',true);
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','%s');
+</script>""" % (json.dumps(EEA), GTM_ID)
 
 
 def structured(c, s):
@@ -480,6 +505,7 @@ def head(title, desc, url, og_title, og_desc, og_image, ld=''):
 <meta name="twitter:image" content="{e(og_image)}">'''
     return f'''<head>
 <meta charset="utf-8">
+{GTM_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -540,8 +566,14 @@ def privacy():
 <p class="eyebrow">PRIVACY</p>
 <h1 id="intro-title" class="h2">Privacy policy.</h1>
 <div class="prose" style="margin-top:48px">
-<p>juliansaunders.net does not use cookies, advertising trackers or third-party marketing pixels, and it does not ask you to register for anything.</p>
-<p>To understand which pages are useful, the site uses Vercel Web Analytics. It counts page views and a few anonymous interactions, such as which links are followed, without cookies and without identifying you. It records the page, the referring site, any campaign tags in the link (such as utm_source), and your approximate country, device type, browser and operating system. Visits are not linked across days or across other websites.</p>
+<p>juliansaunders.net does not use advertising trackers or marketing pixels, and it does not ask you to register for anything.</p>
+<h2 class="pp-h">Analytics</h2>
+<p>To understand which pages and ideas are useful, the site uses Google Analytics, loaded through Google Tag Manager, for statistics only. It records the pages you visit, the site that sent you, any campaign tags in the link (such as utm_source), which links and sections you use, how long you stay, and your approximate location, device, browser and operating system. Google Analytics stores this using first-party cookies (named _ga and _ga_…) that let it recognise a returning browser for up to two years. Google processes the data on my behalf. Advertising features and advertising cookies are switched off, and the data is not used for advertising or profiling.</p>
+<p>If you visit from the European Economic Area or Switzerland, Google Analytics does not set cookies at all and receives only anonymous, cookieless signals.</p>
+<p>The site also uses Vercel Web Analytics, which counts visits and link clicks without cookies and without identifying you.</p>
+<div class="pp-optout"><p data-ga-state>Google Analytics is on in this browser.</p><button class="btn" type="button" data-ga-optout>Turn off Google Analytics</button></div>
+<p>Turning it off stops Google Analytics cookies in this browser and removes any already set. You can also block cookies in your browser settings, or install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out add-on</a>.</p>
+<h2 class="pp-h">Other services</h2>
 <p>Fonts are served by Google Fonts, which receives your IP address when your browser requests them.</p>
 <p>The home page includes a conversation with my sona, provided by Sonaverse. When it loads, your browser contacts sonaverse.ai, and anything you type or say to the sona is handled by Sonaverse under its own policy.</p>
 <p>Links to other sites, including Kybernaut, Sonaverse, Daring Exploit and social networks, are governed by those sites' own policies.</p>
@@ -551,7 +583,7 @@ def privacy():
     foot = footer(c, s)
     doc = f'''<!doctype html>
 <html lang="en-GB" data-page="privacy">
-{head("Privacy policy · Jules Saunders", "How juliansaunders.net handles analytics and personal data: no cookies, no ad tracking.", url, "Privacy policy", "No cookies. No ad tracking.", "")}
+{head("Privacy policy · Jules Saunders", "How juliansaunders.net uses analytics and handles personal data, and how to turn analytics off.", url, "Privacy policy", "How this site uses analytics, and how to turn it off.", "")}
 <body>
 {header(c)}
 {body}
