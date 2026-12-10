@@ -7,6 +7,7 @@ const path = require('path');
 const slug = process.argv[2] || 'kybernaut';
 const root = __dirname;
 const c = JSON.parse(fs.readFileSync(path.join(root, 'creators', slug + '.json'), 'utf8'));
+const site = JSON.parse(fs.readFileSync(path.join(root, 'creators', 'shared.json'), 'utf8')).site.replace(/^https?:\/\//, '');
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const wordmark = fs.readFileSync(path.join(root, 'public/brand/wordmark-jules-ink.svg'), 'utf8');
 const p = (c.intro.portrait || {}).src;
@@ -28,7 +29,7 @@ h1{margin:0;font-size:${p ? 84 : 104}px;line-height:.98;letter-spacing:-.05em;fo
 <div class="t"><div class="w">${wordmark}</div>
 <p class="e">${esc(c.intro.eyebrow.toUpperCase())}</p>
 <h1>${esc(c.intro.title)} <span class="s">${esc(c.intro.title_accent)}</span></h1>
-<p class="u">juliansaunders.net/${esc(c.slug)}</p></div>${portrait}
+<p class="u">${esc(site)}/${esc(c.slug)}</p></div>${portrait}
 </body></html>`;
 
 (async () => {
