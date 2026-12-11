@@ -32,6 +32,9 @@ img{max-width:100%}
 .js-foot a{color:#424245;text-decoration:none}
 .js-foot a:hover{color:#1d1d1f;text-decoration:underline}
 :focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font:500 15px Geist,system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px}
+@media (max-width:600px){main a:not(.btn):not(.stage):not(.card){display:inline-block;padding-block:10px;margin-block:-10px}main button{min-height:44px}.js-foot a{display:inline-block;padding:12px 0;min-width:44px}.js-foot div[style*="flex-direction: column"]{gap:0 !important}.js-nav nav > div{column-gap:20px !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
 body{margin:0;background:#fff}
@@ -41,43 +44,41 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 
 .seg{min-height:36px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:500;cursor:pointer;background:transparent;color:#424245}
 .seg[aria-pressed="true"]{background:#fff;color:#1d1d1f;box-shadow:0 1px 4px rgba(0,0,0,0.12)}
+.seg{flex:none;white-space:nowrap}@media (max-width:600px){.seg{min-height:44px}}.segs{scrollbar-width:none}.segs::-webkit-scrollbar{display:none}
 [data-group][hidden]{display:none}
 @media (max-width:600px){#daring-exploit{padding:40px 28px !important}}
 </style>
 </head>
 <body>
 <div style="font-family: Geist, system-ui, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased">
-<header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
+<a class="skip" href="#main">Skip to content</a><header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
 <nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
 <a href="/" aria-label="Jules Saunders, home" style="display: inline-flex; align-items: center; padding: 8px 0"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="200" height="30" style="display: block; height: 30px; width: auto"></a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
-<a class="nl" href="/building" aria-current="page" style="font-size: 14px; padding: 10px 0; color: #1d1d1f; font-weight: 600">Building</a><a class="nl" href="/working-together" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Working together</a><a class="nl" href="/manifesto" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Manifesto</a>
+<a class="nl" href="/building" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #1d1d1f; font-weight: 600">Building</a><a class="nl" href="/working-together" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Working together</a><a class="nl" href="/manifesto" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Manifesto</a>
 
 </div>
 </nav>
 </header>
 
-<main>
+<main id="main">
 <section style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 64px">
 <p style="margin: 0 0 24px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">BUILDING</p>
 <h1 style="margin: 0; max-width: 960px; font-size: clamp(52px, 8vw, 112px); line-height: 0.96; letter-spacing: -0.055em; font-weight: 700">Ideas are only <span style="color: #86868b">the beginning.</span></h1>
 <p style="margin: 40px 0 0; max-width: 720px; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: #424245">I've always been fascinated by the journey from imagination to reality.</p>
 <ol style="list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid #d2d2d7">
-<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">01</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Recognising an opportunity.</span></li>
-<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">02</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Challenging an assumption.</span></li>
-<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">03</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Developing a proposition.</span></li>
-<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">04</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Designing the experience.</span></li>
-<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">05</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Working through the details.</span></li>
-<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #e8590c">06</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Building something that didn't previously exist.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #c2410c">01</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Recognising an opportunity.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #c2410c">02</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Challenging an assumption.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #c2410c">03</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Developing a proposition.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #c2410c">04</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Designing the experience.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #c2410c">05</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Working through the details.</span></li>
+<li style="padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #c2410c">06</span><span style="font-size: 17px; line-height: 1.35; font-weight: 550">Building something that didn't previously exist.</span></li>
 </ol>
-<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px; font-size: 19px; line-height: 1.55; color: #424245">
-<p style="margin: 0">For me, these are not separate disciplines. They are all part of the process of design.</p>
-<p style="margin: 0">These are some of the businesses, products and experiments through which I'm exploring what is possible.</p>
-</div>
+<p style="margin: 56px 0 0; max-width: 760px; font-size: 19px; line-height: 1.55; color: #424245">For me, these are not separate disciplines. They are all part of the process of design. Below are some of the businesses, products and experiments through which I'm exploring what is possible.</p>
 </section>
 
 <div style="position: sticky; top: 72px; z-index: 10; display: flex; justify-content: center; padding: 8px 24px">
-<div role="group" aria-label="Show" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(232,232,237,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px)">
+<div class="segs" role="group" aria-label="Show" style="display: inline-flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(232,232,237,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px)">
 <button class="seg" type="button" data-seg="all" aria-pressed="true">Everything</button><button class="seg" type="button" data-seg="v" aria-pressed="false">Ventures</button><button class="seg" type="button" data-seg="e" aria-pressed="false">Products and experiments</button><button class="seg" type="button" data-seg="p" aria-pressed="false">Practice</button>
 </div>
 </div>
@@ -93,7 +94,6 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">Sonaverse enables people to create conversational representations of their knowledge, experience and individuality, allowing others to engage with them through text and voice.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">It explores a future in which artificial intelligence amplifies human individuality rather than replacing it.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 8px">
-<span style="padding: 8px 14px; border-radius: 999px; background: #f5f5f7; font-size: 14px; font-weight: 500">Co-founder</span>
 <a href="https://sonaverse.ai" style="font-size: 17px; font-weight: 500">sonaverse.ai ↗</a>
 </div>
 </div>
@@ -129,7 +129,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 16px 0 0; max-width: 640px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 650">Smaller, earlier and more personal. <span style="color: #86868b">The workshop, where ideas are tested in public.</span></p>
 <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
 <article style="padding: 40px; border-radius: 28px; border: 1px dashed #c7c7cc; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span>PRODUCT · IPHONE</span><span style="color: #1d8a3a">● IN DEVELOPMENT</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span>PRODUCT · IPHONE</span><span style="color: #1a7531">● IN DEVELOPMENT</span></p>
 <h3 style="margin: 0; font-size: 40px; letter-spacing: -0.04em; font-weight: 700">Hummo</h3>
 <p style="margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d8a3a">What if you never had to worry about losing a recording?</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">Hummo is an iPhone voice recording application being developed around a simple but important principle: when something is worth recording, it is worth preserving.</p>
@@ -157,7 +157,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">Daring Exploit brings together strategic thinking, creative direction, product design and AI-enabled engineering to help ambitious organisations realise new commercial opportunities.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">It is the professional practice through which I apply my experience and capabilities to the ambitions of others.</p>
 </div>
-<a class="btn" href="/working-together" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Explore working together</a>
+<a class="btn" href="/working-together" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">How we could work together</a>
 </article>
 </div>
 </section>
@@ -168,14 +168,15 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <h2 style="margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 700">A lifetime of building.</h2>
 <p style="margin: 28px 0 0; font-size: 24px; line-height: 1.4; color: #a1a1a6">My current work builds on decades of experience across design, technology, entrepreneurship and product development. <span style="color: #f5f5f7">The technologies have changed enormously. The fascination with what people can imagine and create has remained constant.</span></p>
 </div>
+<a href="https://daringexploit.com/#contact" rel="noopener" style="font-size: 19px; font-weight: 500; color: #2997ff">Start a conversation ↗</a>
 </div>
 </section>
 </main>
 <footer class="js-foot" style="font-family: Geist, system-ui, sans-serif; background: #f5f5f7; color: #6e6e73; font-size: 13px; line-height: 1.6">
 <div style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 40px; border-bottom: 1px solid #d2d2d7">
-<p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">The future is ours to design. <span style="color: #86868b">Let's talk about yours.</span></p>
-
+<p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">Have an idea worth exploring? <span style="color: #6e6e73">Let's talk about it.</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding: 40px 0">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -184,7 +185,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Ventures</p>
-<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com">Daring Exploit</a>
+<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Elsewhere</p>
@@ -193,7 +194,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #d2d2d7; font-size: 12px">
 <p style="margin: 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="226" height="34" style="display: block; height: 34px; width: auto"><span>© 2026. Designed with intention.</span></p>
-<p style="margin: 0"><a href="/privacy">Privacy</a> · No ad tracking. <a href="/privacy#cookies">Cookie settings</a></p>
+<p style="margin: 0"><a href="/privacy">Privacy</a> · Analytics only with your consent. <a href="/privacy#cookies">Cookie settings</a></p>
 </div>
 </div>
 </footer>

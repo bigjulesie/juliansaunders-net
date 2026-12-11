@@ -8,6 +8,10 @@ Static site, first version. Built from the approved design boards in `design/` b
 
 Left out until their text and decisions are ready: About, Thinking, Contact, Sona, Subscribe, photography, social links.
 
+## Contact
+
+Every "Start a conversation" button and link (home, Working together, Manifesto, Building, footers, /privacy, creator pages) uses `creators/shared.json` "contact". Change the label or URL there to point it somewhere else, such as an email address.
+
 ## Creator landing pages
 
 `/kybernaut` is the first of a reusable creator landing page template for visitors arriving from independent products.

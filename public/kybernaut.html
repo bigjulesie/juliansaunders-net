@@ -106,7 +106,7 @@ a:hover{text-decoration:underline}
 .pshot{margin:0 0 12px;width:100%;border-radius:20px;overflow:hidden;background:#f5f5f7}
 .pname{margin:0;display:flex;align-items:center;gap:12px;font-size:32px;line-height:1.1;letter-spacing:-.035em;font-weight:700}
 .pdesc{margin:0;font-size:17px;line-height:1.55;color:#424245;flex:1}
-.status{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1d8a3a;padding:6px 12px;border-radius:999px;background:#eef7f0}
+.status{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1a7531;padding:6px 12px;border-radius:999px;background:#eef7f0}
 
 /* 5 follow */
 .follow{padding:120px 0;border-top:1px solid #d2d2d7}
@@ -127,6 +127,7 @@ a:hover{text-decoration:underline}
 /* 6 commercial */
 .commercial{background:#000;color:#f5f5f7;padding:140px 0}
 .commercial .h2{color:#fff}
+.commercial .eyebrow{color:#a1a1a6}
 .co-grid{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px 80px;align-items:start}
 .prose.light p{color:#d2d2d7}
 .caps{list-style:none;margin:0;padding:0;border-top:1px solid #333336}
@@ -160,6 +161,10 @@ a:hover{text-decoration:underline}
 }
 @media (max-width:600px){
  .wrap{padding:0 20px}
+ .foot-cols ul{gap:0}
+ .foot-cols a,.foot-small a{display:inline-block;padding:11px 0;min-width:44px}
+ .more,.top-link,.prose a{display:inline-block;padding-block:10px;margin-block:-10px}
+ .foot-cols a,.foot-small a{padding:12px 0}
  .intro{padding:56px 0 80px}
  .story,.follow{padding:88px 0}
  .philosophy,.commercial{padding:96px 0}
@@ -175,7 +180,13 @@ a:hover{text-decoration:underline}
 .sona-block{max-width:880px;margin:0 auto;text-align:center}
 .sona-title{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:#1d1d1f;text-wrap:balance}
 .sona-body{margin:20px auto 0;max-width:600px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:#6e6e73}
-.sona-frame{margin-top:40px;text-align:left;min-height:120px}
+.sona-frame{margin-top:40px;text-align:left;min-height:330px;position:relative;border-radius:24px;background:#f5f5f7}
+.sona-frame:has(iframe){background:transparent}
+.sona-frame [data-sonaverse-inline]{position:relative;z-index:1}
+.sona-wait,.sona-fail{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-size:17px;color:#6e6e73}
+.sona-wait[hidden],.sona-fail[hidden]{display:none}
+.sona-dot{width:10px;height:10px;border-radius:50%;background:#e8590c;animation:sona-pulse 1.4s ease-in-out infinite}
+@keyframes sona-pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -233,7 +244,7 @@ a:hover{text-decoration:underline}
 <p class="kicker">I don&#x27;t just think about the future. I enjoy building it.</p>
 <div class="actions">
 <a class="btn" href="#follow" data-track="CTA Click" data-track-data='{&quot;cta&quot;: &quot;follow&quot;, &quot;placement&quot;: &quot;intro&quot;}'>Follow my thinking</a>
-<a class="more" href="#projects" data-track="CTA Click" data-track-data='{&quot;cta&quot;: &quot;work&quot;, &quot;placement&quot;: &quot;intro&quot;}'>Explore my work <span aria-hidden="true">›</span></a>
+<a class="more" href="#projects" data-track="CTA Click" data-track-data='{&quot;cta&quot;: &quot;work&quot;, &quot;placement&quot;: &quot;intro&quot;}'>See what else I'm building <span aria-hidden="true">›</span></a>
 </div>
 </div>
 <figure class="portrait"><img class="portrait-img" src="/creators/kybernaut/portrait.jpg" alt="Jules Saunders speaking on stage" width="792" height="990" fetchpriority="high"></figure>
@@ -252,11 +263,11 @@ a:hover{text-decoration:underline}
 </section>
 <section class="philosophy" aria-labelledby="ip-title">
 <div class="wrap">
-<p class="label">Intentional Progress.</p>
+<p class="eyebrow">INTENTIONAL PROGRESS</p>
 <h2 id="ip-title" class="h2">Change is inevitable. <span class="soft">Progress is not.</span></h2>
 <p class="statement">Technology is transforming what is possible, but human imagination, vision and judgement must determine what we make of it.</p>
 <div class="two-col"><p>I believe design, in its fullest sense, is the conscious process of imagining a more desirable future and giving it form.</p><p>Through the businesses I build, the products I design and the ideas I share, I explore what becomes possible when human creativity leads and technology enables.</p></div>
-<p class="close">The future is ours to design.</p>
+
 <p class="actions"><a class="more" href="/manifesto" data-track="Manifesto Click" data-track-data='{&quot;placement&quot;: &quot;philosophy&quot;}'>Explore my philosophy <span aria-hidden="true">›</span></a></p>
 </div>
 </section>
@@ -266,7 +277,7 @@ a:hover{text-decoration:underline}
 <p class="lede narrow">Kybernaut is one of several projects through which I&#x27;m exploring the relationship between human imagination, design and technology.</p>
 <article class="feature" aria-labelledby="p-sonaverse" style="--accent: #8e7dff">
 <div class="feature-text">
-<p class="tag"><span class="mark" aria-hidden="true" style="width: 18px; height: 18px; border-radius: 30%; background: #8e7dff"></span>PRINCIPAL VENTURE</p>
+<p class="tag"><span class="mark" aria-hidden="true" style="width: 18px; height: 18px; border-radius: 30%; background: #8e7dff"></span>VENTURE · CO-FOUNDER</p>
 <h3 id="p-sonaverse" class="feature-name">Sonaverse</h3>
 <p class="feature-desc">Making human knowledge, experience and individuality accessible through conversation.</p>
 <a class="more" href="https://sonaverse.ai" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;sonaverse&quot;, &quot;placement&quot;: &quot;projects&quot;}'>sonaverse.ai <span aria-hidden="true">↗</span></a>
@@ -303,7 +314,7 @@ a:hover{text-decoration:underline}
 </section>
 <section class="commercial" aria-labelledby="co-title">
 <div class="wrap">
-<p class="label">Daring Exploit</p>
+<p class="eyebrow">DARING EXPLOIT</p>
 <h2 id="co-title" class="h2">What could your business become?</h2>
 <div class="co-grid">
 <div class="prose light"><p>Through Daring Exploit, I help established organisations reimagine their products, services and customer experiences in light of what technology now makes possible.</p><p>Combining strategic vision, creative direction, commercial thinking, design and AI-enabled engineering, I turn ambitious ideas into tangible commercial opportunities.</p></div>
@@ -312,7 +323,7 @@ a:hover{text-decoration:underline}
 </div>
 </div>
 <p class="co-close">From the first question to the working product.</p>
-<p class="actions"><a class="btn btn-light" href="https://daringexploit.com" rel="noopener" data-track="Enquiry Start" data-track-data='{&quot;placement&quot;: &quot;commercial&quot;}'>Let&#x27;s explore what&#x27;s possible <span aria-hidden="true">↗</span></a></p>
+<p class="actions"><a class="btn btn-light" href="https://daringexploit.com/#contact" rel="noopener" data-track="Enquiry Start" data-track-data='{&quot;placement&quot;: &quot;commercial&quot;}'>Let&#x27;s explore what&#x27;s possible <span aria-hidden="true">↗</span></a></p>
 </div>
 </section>
 </main>
@@ -325,14 +336,14 @@ a:hover{text-decoration:underline}
 <nav aria-label="Footer" class="foot-cols">
 <ul role="list">
 <li><a href="/" data-track="Home Click" data-track-data='{&quot;placement&quot;: &quot;footer&quot;}'>Personal website</a></li>
-<li><a href="https://daringexploit.com" rel="noopener" data-track="Enquiry Start" data-track-data='{&quot;placement&quot;: &quot;footer&quot;}'>Contact</a></li>
+<li><a href="https://daringexploit.com/#contact" rel="noopener" data-track="Enquiry Start" data-track-data='{&quot;placement&quot;: &quot;footer&quot;}'>Contact</a></li>
 <li><a href="https://gameofyourlife.net" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;kybernaut&quot;, &quot;placement&quot;: &quot;footer&quot;}'>Kybernaut</a></li>
 <li><a href="/privacy">Privacy policy</a></li>
 </ul>
 <ul role="list"><li><a href="https://x.com/juliansaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;x&quot;, &quot;placement&quot;: &quot;footer&quot;}'>X</a></li><li><a href="https://www.linkedin.com/in/juliandhsaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;linkedin&quot;, &quot;placement&quot;: &quot;footer&quot;}'>LinkedIn</a></li><li><a href="https://substack.com/@julessaunders" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;substack&quot;, &quot;placement&quot;: &quot;footer&quot;}'>Substack</a></li><li><a href="https://www.instagram.com/julessaundersstudio" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;instagram&quot;, &quot;placement&quot;: &quot;footer&quot;}'>Instagram</a></li><li><a href="https://www.youtube.com/@juliansaundersstudio" rel="noopener" data-track="Social Click" data-track-data='{&quot;network&quot;: &quot;youtube&quot;, &quot;placement&quot;: &quot;footer&quot;}'>YouTube</a></li></ul>
 </nav>
 </div>
-<div class="wrap foot-small"><p>© Jules Saunders. No ad tracking. <a href="/privacy">Privacy</a> · <a href="/privacy#cookies">Cookie settings</a></p></div>
+<div class="wrap foot-small"><p>© Jules Saunders. Analytics only with your consent. <a href="/privacy">Privacy</a> · <a href="/privacy#cookies">Cookie settings</a></p></div>
 </footer>
 <div id="cookie-banner" class="cookie" role="region" aria-label="Cookies" hidden>
 <p>I'd like to use analytics cookies to see which ideas people find useful. <a href="/privacy">More</a></p>
