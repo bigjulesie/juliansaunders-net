@@ -32,6 +32,9 @@ img{max-width:100%}
 .js-foot a{color:#424245;text-decoration:none}
 .js-foot a:hover{color:#1d1d1f;text-decoration:underline}
 :focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font:500 15px Geist,system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px}
+@media (max-width:600px){main a:not(.btn):not(.stage):not(.card){display:inline-block;padding-block:10px;margin-block:-10px}main button{min-height:44px}.js-foot a{display:inline-block;padding:12px 0;min-width:44px}.js-foot div[style*="flex-direction: column"]{gap:0 !important}.js-nav nav > div{column-gap:20px !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
 body{margin:0;background:#fff}
@@ -43,25 +46,27 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 
 .tab{min-height:72px;padding:16px 24px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;text-align:left;font:inherit;font-size:21px;font-weight:650;letter-spacing:-0.02em;cursor:pointer;color:#86868b}
 .tab[aria-selected="true"]{border-bottom-color:#e8590c;color:#1d1d1f}
-@media (max-width:600px){#panel{padding:40px 16px 48px !important}}
+@media (max-width:600px){#panel{padding:40px 16px 48px !important}
+.tabs{display:flex !important;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:64px;padding:12px 8px;font-size:16px}}
 </style>
 </head>
 <body>
 <div style="font-family: Geist, system-ui, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased">
-<header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
+<a class="skip" href="#main">Skip to content</a><header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
 <nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
 <a href="/" aria-label="Jules Saunders, home" style="display: inline-flex; align-items: center; padding: 8px 0"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="200" height="30" style="display: block; height: 30px; width: auto"></a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
-<a class="nl" href="/building" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Building</a><a class="nl" href="/working-together" aria-current="page" style="font-size: 14px; padding: 10px 0; color: #1d1d1f; font-weight: 600">Working together</a><a class="nl" href="/manifesto" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Manifesto</a>
+<a class="nl" href="/building" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Building</a><a class="nl" href="/working-together" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #1d1d1f; font-weight: 600">Working together</a><a class="nl" href="/manifesto" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Manifesto</a>
 
 </div>
 </nav>
 </header>
 
-<main>
+<main id="main">
 <section style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 100px">
 <p style="margin: 0 0 24px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">WORKING TOGETHER</p>
-<h1 style="margin: 0; font-size: clamp(56px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 700">Designing <span style="color: #e8590c">what's next.</span></h1>
+<h1 style="margin: 0; font-size: clamp(56px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 700">Designing <span style="background: linear-gradient(92deg, #f59f00 0%, #e8590c 45%, #d6336c 100%); -webkit-background-clip: text; background-clip: text; color: transparent">what's next.</span></h1>
 <div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px">
 <p style="margin: 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">I work with ambitious people and organisations who want to explore new opportunities, develop distinctive propositions and turn ideas into commercially valuable products and experiences.</p>
 <div style="display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.6; color: #424245">
@@ -81,7 +86,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 56px 0 0; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.035em; font-weight: 650">That's where I can help.</p>
 
 <div style="margin-top: 80px; border-radius: 32px; background: #fff; padding: 16px 16px 0">
-<div role="tablist" aria-label="Ways I can help" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-bottom: 1px solid #e8e8ed">
+<div class="tabs" role="tablist" aria-label="Ways I can help" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-bottom: 1px solid #e8e8ed">
 <button class="tab" role="tab" type="button" id="tab-0" aria-controls="panel" aria-selected="true" tabindex="0" data-tab="0"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">01</span><span style="display: block; margin-top: 6px">Discover</span></button><button class="tab" role="tab" type="button" id="tab-1" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="1"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">02</span><span style="display: block; margin-top: 6px">Design</span></button><button class="tab" role="tab" type="button" id="tab-2" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="2"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">03</span><span style="display: block; margin-top: 6px">Realise</span></button><button class="tab" role="tab" type="button" id="tab-3" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="3"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">04</span><span style="display: block; margin-top: 6px">Evolve</span></button>
 </div>
 <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-0" style="padding: 56px 40px 64px; display: flex; flex-wrap: wrap; gap: 40px 80px">
@@ -118,7 +123,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 40px auto 0; max-width: 680px; font-size: 24px; line-height: 1.45; color: #a1a1a6">You don't necessarily need a brief, a specification or a fully formed idea. <span style="color: #f5f5f7">Some of the most interesting projects begin with a question, a frustration or a possibility that hasn't yet been explored.</span></p>
 <p style="margin: 40px 0 0; font-size: 32px; letter-spacing: -0.03em; font-weight: 650">Tell me what you're thinking.</p>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; align-items: center">
-<a class="btn" href="https://daringexploit.com" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Visit Daring Exploit ↗</a>
+<a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a><span style="flex-basis: 100%; font-size: 15px; color: #a1a1a6">Opens the contact form at Daring Exploit, my professional practice. I reply personally.</span>
 </div>
 </div>
 </section>
@@ -126,8 +131,8 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <footer class="js-foot" style="font-family: Geist, system-ui, sans-serif; background: #f5f5f7; color: #6e6e73; font-size: 13px; line-height: 1.6">
 <div style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 40px; border-bottom: 1px solid #d2d2d7">
-<p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">The future is ours to design. <span style="color: #86868b">Let's talk about yours.</span></p>
-
+<p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">Have an idea worth exploring? <span style="color: #6e6e73">Let's talk about it.</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding: 40px 0">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -136,7 +141,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Ventures</p>
-<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com">Daring Exploit</a>
+<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Elsewhere</p>
@@ -145,7 +150,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #d2d2d7; font-size: 12px">
 <p style="margin: 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="226" height="34" style="display: block; height: 34px; width: auto"><span>© 2026. Designed with intention.</span></p>
-<p style="margin: 0"><a href="/privacy">Privacy</a> · No ad tracking. <a href="/privacy#cookies">Cookie settings</a></p>
+<p style="margin: 0"><a href="/privacy">Privacy</a> · Analytics only with your consent. <a href="/privacy#cookies">Cookie settings</a></p>
 </div>
 </div>
 </footer>
@@ -159,6 +164,8 @@ function pick(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i
 panel.setAttribute('aria-labelledby','tab-'+i);document.getElementById('p-lead').textContent=S[i].lead;document.getElementById('p-desc').textContent=S[i].desc;
 const ul=document.getElementById('p-items');ul.replaceChildren(...S[i].items.map(x=>{const li=document.createElement('li');li.style.cssText='padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500';li.textContent=x;return li;}));
 panel.classList.remove('panel');void panel.offsetWidth;panel.classList.add('panel');if(focus)tabs[i].focus();}
+const fromHash=()=>{const i=S.findIndex(x=>x.name.toLowerCase()===location.hash.slice(1));if(i>=0){pick(i);panel.closest('section').scrollIntoView();}};
+window.addEventListener('hashchange',fromHash);fromHash();
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick((i+1)%tabs.length,1);if(e.key==='ArrowLeft')pick((i+tabs.length-1)%tabs.length,1);});});
 </script>
 <div id="cookie-banner" class="cookie" role="region" aria-label="Cookies" hidden>
