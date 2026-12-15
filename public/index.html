@@ -32,6 +32,9 @@ img{max-width:100%}
 .js-foot a{color:#424245;text-decoration:none}
 .js-foot a:hover{color:#1d1d1f;text-decoration:underline}
 :focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font:500 15px Geist,system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px}
+@media (max-width:600px){main a:not(.btn):not(.stage):not(.card){display:inline-block;padding-block:10px;margin-block:-10px}main button{min-height:44px}.js-foot a{display:inline-block;padding:12px 0;min-width:44px}.js-foot div[style*="flex-direction: column"]{gap:0 !important}.js-nav nav > div{column-gap:20px !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
 body{margin:0;background:#fff}
@@ -47,33 +50,40 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 .sona-block{max-width:880px;margin:0 auto;text-align:center}
 .sona-title{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:#1d1d1f;text-wrap:balance}
 .sona-body{margin:20px auto 0;max-width:600px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:#6e6e73}
-.sona-frame{margin-top:40px;text-align:left;min-height:120px}
+.sona-frame{margin-top:40px;text-align:left;min-height:330px;position:relative;border-radius:24px;background:#f5f5f7}
+.sona-frame:has(iframe){background:transparent}
+.sona-frame [data-sonaverse-inline]{position:relative;z-index:1}
+.sona-wait,.sona-fail{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-size:17px;color:#6e6e73}
+.sona-wait[hidden],.sona-fail[hidden]{display:none}
+.sona-dot{width:10px;height:10px;border-radius:50%;background:#e8590c;animation:sona-pulse 1.4s ease-in-out infinite}
+@keyframes sona-pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 
+.stage{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#1d1d1f;font-size:15px;font-weight:500}.stage:hover{background:#1d1d1f;color:#fff;text-decoration:none}
 dialog::backdrop{background:rgba(0,0,0,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 </style>
 </head>
 <body>
 <div style="font-family: Geist, system-ui, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased">
-<header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
+<a class="skip" href="#main">Skip to content</a><header class="js-nav" style="position: sticky; top: 0; z-index: 50; font-family: Geist, system-ui, sans-serif; background: rgba(251,251,253,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
 <nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
 <a href="/" aria-label="Jules Saunders, home" style="display: inline-flex; align-items: center; padding: 8px 0"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="200" height="30" style="display: block; height: 30px; width: auto"></a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
-<a class="nl" href="/building" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Building</a><a class="nl" href="/working-together" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Working together</a><a class="nl" href="/manifesto" style="font-size: 14px; padding: 10px 0; color: #6e6e73; font-weight: 450">Manifesto</a>
+<a class="nl" href="/building" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Building</a><a class="nl" href="/working-together" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Working together</a><a class="nl" href="/manifesto" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0; color: #6e6e73; font-weight: 450">Manifesto</a>
 
 </div>
 </nav>
 </header>
 
-<main>
+<main id="main">
 
 <section style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 48px; text-align: center">
 <p class="rise" style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">FOUNDER. DESIGNER. TECHNOLOGIST.</p>
 <h1 class="rise" style="margin: 0 auto; max-width: 980px; font-size: clamp(52px, 8.4vw, 112px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 700">The future is a <span style="background: linear-gradient(92deg, #f59f00 0%, #e8590c 45%, #d6336c 100%); -webkit-background-clip: text; background-clip: text; color: transparent">design opportunity.</span></h1>
 <p class="rise" style="margin: 36px auto 0; max-width: 720px; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 450; color: #6e6e73">Technology is transforming what is possible. <span style="color: #1d1d1f">Human imagination, vision and judgement must determine what we make of it.</span></p>
 <div class="rise" style="margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px">
-<a class="btn" href="/building" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Discover my work</a>
-<a href="/manifesto" style="font-size: 17px; font-weight: 450">Read my manifesto ›</a>
+<a class="btn" href="/building" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">See what I'm building</a>
+<a href="https://daringexploit.com/#contact" rel="noopener" style="font-size: 17px; font-weight: 450">Start a conversation ↗</a>
 </div>
 </section>
 
@@ -82,8 +92,8 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 <section style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 40px">
 <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <div style="display: flex; gap: 20px; align-items: flex-start; flex: 1 1 520px">
-<img src="/brand/wordmark-J-ink.svg" alt="" width="64" height="64" style="flex: none; width: 64px; height: 64px; padding: 12px; border-radius: 50%; background: #f5f5f7">
-<p style="margin: 0; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500">I'm Jules Saunders. <span style="color: #6e6e73">A founder, designer and technologist. I explore possibilities, challenge conventions and turn ideas into reality.</span></p>
+<img src="/creators/jules-headshot.jpg" alt="Jules Saunders" width="72" height="72" style="flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #f5f5f7">
+<p style="margin: 0; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500">I'm Jules Saunders. <span style="color: #6e6e73">A founder, designer and technologist. I explore possibilities, challenge conventions and turn ideas into reality.</span></p>
 </div>
 <aside aria-label="What I'm doing now" style="flex: 1 1 300px; max-width: 380px; padding: 24px; border-radius: 24px; background: #f5f5f7">
 <p style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #30a14e"></span>NOW · DECEMBER 2026</p>
@@ -94,8 +104,8 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 
 <section style="background: #f5f5f7; margin-top: 64px">
 <div style="max-width: 1120px; margin: 0 auto; padding: 140px 24px">
-<p style="margin: 0 0 20px; font-size: 17px; font-weight: 600; color: #e8590c">Intentional Progress</p>
-<h2 style="margin: 0; max-width: 900px; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 700">The future is ours to design.</h2>
+<p style="margin: 0 0 24px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">INTENTIONAL PROGRESS</p>
+<h2 style="margin: 0; max-width: 900px; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 700">Change is inevitable. <span style="color: #86868b">Progress is not.</span></h2>
 <p style="margin: 40px 0 0; max-width: 940px; font-size: clamp(26px, 3vw, 40px); line-height: 1.22; letter-spacing: -0.025em; font-weight: 600; color: #86868b">We are entering an age of extraordinary technological capability. <span style="color: #1d1d1f">But the ability to create does not tell us what is worth creating.</span></p>
 <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 64px; max-width: 940px">
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">I believe design, in its fullest sense, is the conscious process of imagining a more desirable future and giving it form.</p>
@@ -113,66 +123,66 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 </div>
 <div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
 
-<article class="tile" style="position: relative; grid-column: span 2; min-height: 420px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<article class="tile" style="position: relative; grid-column: span 2; min-height: 360px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px; overflow: hidden">
 <div style="display: flex; gap: 10px; flex-wrap: wrap"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6">VENTURE · CO-FOUNDER</span></div>
 <div>
 <span aria-hidden="true" style="display: block; width: 44px; height: 44px; border-radius: 14px; background: #8e7dff; margin-bottom: 28px"></span>
 <h3 style="margin: 0; font-size: 48px; letter-spacing: -0.04em; font-weight: 700">Sonaverse</h3>
-<p style="margin: 12px 0 0; max-width: 520px; font-size: 21px; line-height: 1.4; color: #a1a1a6">Making human knowledge, experience and individuality accessible through conversation.</p>
+<p style="margin: 12px 0 0; max-width: 520px; padding-right: 44px; font-size: 21px; line-height: 1.4; color: #a1a1a6">Making human knowledge, experience and individuality accessible through conversation.</p>
 </div>
 <button class="plus" type="button" aria-label="More about Sonaverse" data-open="sonaverse" style="position: absolute; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #333336; color: #f5f5f7; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></button>
 </article>
 
-<article class="tile" style="position: relative; min-height: 420px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: space-between">
+<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px">
 <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6">VENTURE</span>
 <div>
 <span aria-hidden="true" style="display: block; width: 44px; height: 44px; border-radius: 50%; background: #ffb340; margin-bottom: 28px"></span>
 <h3 style="margin: 0; font-size: 36px; letter-spacing: -0.035em; font-weight: 700">Love Sunny</h3>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.4; color: #a1a1a6">Reimagining how people meet and form meaningful relationships.</p>
+<p style="margin: 12px 0 0; padding-right: 44px; font-size: 19px; line-height: 1.4; color: #a1a1a6">Reimagining how people meet and form meaningful relationships.</p>
 </div>
 <button class="plus" type="button" aria-label="More about Love Sunny" data-open="lovesunny" style="position: absolute; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #333336; color: #f5f5f7; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></button>
 </article>
 
-<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: space-between">
+<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px">
 <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6">PRODUCT · IN DEVELOPMENT</span>
 <div>
 <span aria-hidden="true" style="display: block; width: 44px; height: 44px; border-radius: 12px; background: #30d158; margin-bottom: 28px"></span>
 <h3 style="margin: 0; font-size: 36px; letter-spacing: -0.035em; font-weight: 700">Hummo</h3>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.4; color: #a1a1a6">Giving people the confidence to capture their thoughts, conversations and moments of inspiration without losing them.</p>
+<p style="margin: 12px 0 0; padding-right: 44px; font-size: 19px; line-height: 1.4; color: #a1a1a6">Giving people the confidence to capture their thoughts, conversations and moments of inspiration without losing them.</p>
 </div>
 <button class="plus" type="button" aria-label="More about Hummo" data-open="hummo" style="position: absolute; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #333336; color: #f5f5f7; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></button>
 </article>
 
-<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: transparent; border: 1px dashed #48484a; display: flex; flex-direction: column; justify-content: space-between">
-<span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6">EXPERIMENT · GAME OF MY LIFE</span>
+<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: transparent; border: 1px dashed #48484a; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6">EXPERIMENT · LIVE</span>
 <div>
 <span aria-hidden="true" style="display: block; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #ff6482; margin-bottom: 28px"></span>
 <h3 style="margin: 0; font-size: 36px; letter-spacing: -0.035em; font-weight: 700">Kybernaut</h3>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.4; color: #a1a1a6">An experiment in imagination, technology and interactive entertainment.</p>
+<p style="margin: 12px 0 0; padding-right: 44px; font-size: 19px; line-height: 1.4; color: #a1a1a6">An experiment in imagination, technology and interactive entertainment.</p>
 </div>
 <button class="plus" type="button" aria-label="More about Kybernaut" data-open="gomL" style="position: absolute; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #333336; color: #f5f5f7; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></button>
 </article>
 
-<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: space-between">
+<article class="tile" style="position: relative; min-height: 360px; padding: 40px; border-radius: 28px; background: #1d1d1f; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px">
 <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6">VENTURE</span>
 <div>
 <span aria-hidden="true" style="display: block; width: 44px; height: 44px; border-radius: 4px; background: #2997ff; margin-bottom: 28px"></span>
 <h3 style="margin: 0; font-size: 36px; letter-spacing: -0.035em; font-weight: 700">mktgXploit</h3>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.4; color: #a1a1a6">Helping ambitious marketers understand and exploit the extraordinary opportunities presented by artificial intelligence.</p>
+<p style="margin: 12px 0 0; padding-right: 44px; font-size: 19px; line-height: 1.4; color: #a1a1a6">Helping ambitious marketers understand and exploit the extraordinary opportunities presented by artificial intelligence.</p>
 </div>
 <button class="plus" type="button" aria-label="More about mktgXploit" data-open="mktg" style="position: absolute; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #333336; color: #f5f5f7; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></button>
 </article>
 
-<article class="tile" style="position: relative; grid-column: span 2; min-height: 300px; padding: 40px; border-radius: 28px; background: #f5f5f7; color: #1d1d1f; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<article class="tile" style="position: relative; grid-column: 1 / -1; min-height: 260px; padding: 40px; border-radius: 28px; background: #f5f5f7; color: #1d1d1f; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div style="max-width: 560px">
 <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">PROFESSIONAL PRACTICE</span>
 <h3 style="margin: 24px 0 0; font-size: 48px; letter-spacing: -0.04em; font-weight: 700">Daring Exploit</h3>
 <p style="margin: 12px 0 0; font-size: 21px; line-height: 1.4; color: #6e6e73">Helping organisations identify, design and realise new commercial opportunities.</p>
 </div>
-<a class="btn" href="/working-together" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Working together</a>
+<a class="btn" href="/working-together" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">How we could work together</a>
 </article>
 </div>
-<p style="margin: 48px 0 0; text-align: center"><a href="/building" style="color: #2997ff; font-size: 19px; font-weight: 500">Explore my work ›</a></p>
+<p style="margin: 48px 0 0; text-align: center"><a href="/building" style="color: #2997ff; font-size: 19px; font-weight: 500">See what I'm building ›</a></p>
 </div>
 </section>
 
@@ -182,18 +192,17 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 <div style="max-width: 1120px; margin: 0 auto; padding: 140px 24px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
 <div style="flex: 1 1 480px">
 <h2 style="margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 700">What could we create together?</h2>
-<p style="margin: 28px 0 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; color: #86868b">From the first question to the working product.</p>
 </div>
 <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">I work with ambitious individuals and organisations who want to explore new possibilities, challenge established thinking and turn ideas into commercially valuable realities.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">From strategic vision to product design and engineering, I bring together the capabilities needed to move from the imaginable to the achievable.</p>
 <ol aria-label="How an engagement can unfold" style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-<li style="padding: 10px 16px; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500">Discover</li>
-<li style="padding: 10px 16px; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500">Design</li>
-<li style="padding: 10px 16px; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500">Realise</li>
-<li style="padding: 10px 16px; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500">Evolve</li>
+<li><a class="stage" href="/working-together#discover">Discover</a></li>
+<li><a class="stage" href="/working-together#design">Design</a></li>
+<li><a class="stage" href="/working-together#realise">Realise</a></li>
+<li><a class="stage" href="/working-together#evolve">Evolve</a></li>
 </ol>
-<p style="margin: 16px 0 0"><a class="btn" href="/working-together" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Working together</a></p>
+<p style="margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a><a href="/working-together" style="font-size: 17px; font-weight: 500">How we could work together ›</a></p>
 </div>
 </div>
 </section>
@@ -203,15 +212,20 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 <section aria-labelledby="sona-home" style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 140px; font-family: Geist, system-ui, sans-serif"><div class="sona-block" data-sona-placement="home">
 <h2 id="sona-home" class="sona-title">Curious about something?</h2>
 <p class="sona-body">You can explore my thinking, experience, projects and professional capabilities by having a conversation with my sona.</p>
-<div class="sona-frame"><div data-sonaverse-inline></div></div>
+<div class="sona-frame">
+<div class="sona-wait" aria-hidden="true"><span class="sona-dot"></span><span class="sona-wait-text">Waking up my sona…</span></div>
+<p class="sona-fail" hidden>My sona couldn't load here. <a href="https://daringexploit.com/#contact" rel="noopener">Start a conversation instead <span aria-hidden="true">↗</span></a></p>
+<div data-sonaverse-inline></div>
+</div>
 <script src="https://sonaverse.ai/embed.js" data-sona="emb_2eed2c06ec21342daa311cd4" async></script>
+<script>/* after 12s the waiting note becomes a fallback link; a loaded sona covers it */{const f=document.currentScript.previousElementSibling.previousElementSibling;setTimeout(()=>{f.querySelector('.sona-wait').hidden=true;f.querySelector('.sona-fail').hidden=false;},12000);}</script>
 </div></section>
 </main>
 <footer class="js-foot" style="font-family: Geist, system-ui, sans-serif; background: #f5f5f7; color: #6e6e73; font-size: 13px; line-height: 1.6">
 <div style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 40px; border-bottom: 1px solid #d2d2d7">
-<p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">The future is ours to design. <span style="color: #86868b">Let's talk about yours.</span></p>
-
+<p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">Have an idea worth exploring? <span style="color: #6e6e73">Let's talk about it.</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding: 40px 0">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -220,7 +234,7 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Ventures</p>
-<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com">Daring Exploit</a>
+<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Elsewhere</p>
@@ -229,7 +243,7 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #d2d2d7; font-size: 12px">
 <p style="margin: 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><img src="/brand/wordmark-jules-ink.svg" alt="Jules Saunders" width="226" height="34" style="display: block; height: 34px; width: auto"><span>© 2026. Designed with intention.</span></p>
-<p style="margin: 0"><a href="/privacy">Privacy</a> · No ad tracking. <a href="/privacy#cookies">Cookie settings</a></p>
+<p style="margin: 0"><a href="/privacy">Privacy</a> · Analytics only with your consent. <a href="/privacy#cookies">Cookie settings</a></p>
 </div>
 </div>
 </footer>

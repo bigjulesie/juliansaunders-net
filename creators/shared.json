@@ -8,6 +8,11 @@
     "tagline": "The future is ours to design.",
     "avatar": "/creators/jules-headshot.jpg"
   },
+  "contact": {
+    "label": "Start a conversation",
+    "url": "https://daringexploit.com/#contact",
+    "note": "Single contact action for every page (Daring Exploit contact form)."
+  },
   "social": [
     {
       "id": "x",
@@ -49,7 +54,7 @@
       "I believe design, in its fullest sense, is the conscious process of imagining a more desirable future and giving it form.",
       "Through the businesses I build, the products I design and the ideas I share, I explore what becomes possible when human creativity leads and technology enables."
     ],
-    "close": "The future is ours to design.",
+    "close": "",
     "cta": {
       "label": "Explore my philosophy",
       "url": "/manifesto"
@@ -137,7 +142,7 @@
     ],
     "cta": {
       "label": "Let's explore what's possible",
-      "url": "https://daringexploit.com"
+      "url": "https://daringexploit.com/#contact"
     }
   },
   "sona": {
@@ -152,6 +157,6 @@
     "note": "The sona appears on the home page only (Jules, 9 Dec 2026). Creator pages show it only when their own config sets \"sona\": true."
   },
   "footer": {
-    "contact_url": "https://daringexploit.com"
+    "contact_url": "https://daringexploit.com/#contact"
   }
 }

@@ -81,7 +81,7 @@ def intro(c, s):
 <p class="kicker">{e(i["kicker"])}</p>
 <div class="actions">
 <a class="btn" href="#follow"{track('CTA Click', cta='follow', placement='intro')}>Follow my thinking</a>
-<a class="more" href="#projects"{track('CTA Click', cta='work', placement='intro')}>Explore my work <span aria-hidden="true">›</span></a>
+<a class="more" href="#projects"{track('CTA Click', cta='work', placement='intro')}>See what else I'm building <span aria-hidden="true">›</span></a>
 </div>
 </div>
 {portrait}
@@ -120,11 +120,11 @@ def philosophy(s):
     paras = ''.join(f'<p>{e(t)}</p>' for t in p['body'])
     return f'''<section class="philosophy" aria-labelledby="ip-title">
 <div class="wrap">
-<p class="label">{e(p["eyebrow"])}.</p>
+<p class="eyebrow">{e(p["eyebrow"]).upper()}</p>
 <h2 id="ip-title" class="h2">{e(p["title"])} <span class="soft">{e(p["title_soft"])}</span></h2>
 <p class="statement">{e(p["lead"])}</p>
 <div class="two-col">{paras}</div>
-<p class="close">{e(p["close"])}</p>
+{f'<p class="close">{e(p["close"])}</p>' if p.get("close") else ''}
 <p class="actions"><a class="more" href="{e(p["cta"]["url"])}"{track('Manifesto Click', placement='philosophy')}>{e(p["cta"]["label"])} <span aria-hidden="true">›</span></a></p>
 </div>
 </section>'''
@@ -151,7 +151,7 @@ def projects(c, s):
         shot = (f'<figure class="feature-shot">{img(feat["image"], feat["name"] + " product screenshot", feat.get("image_w", 1600), feat.get("image_h", 1000), "shot-img")}</figure>' if feat.get('image') else '')
         out += f'''<article class="feature{' has-shot' if shot else ''}" aria-labelledby="p-{feat["id"]}" style="--accent: {feat["color"]}">
 <div class="feature-text">
-<p class="tag">{mark(feat, 18)}PRINCIPAL VENTURE</p>
+<p class="tag">{mark(feat, 18)}VENTURE · CO-FOUNDER</p>
 <h3 id="p-{feat["id"]}" class="feature-name">{e(feat["name"])}</h3>
 <p class="feature-desc">{e(feat["desc"])}</p>
 {project_link(feat, "projects")}
@@ -225,7 +225,7 @@ def commercial(s):
     caps = ''.join(f'<li>{e(x)}</li>' for x in co['capabilities'])
     return f'''<section class="commercial" aria-labelledby="co-title">
 <div class="wrap">
-<p class="label">{e(co["eyebrow"])}</p>
+<p class="eyebrow">{e(co["eyebrow"]).upper()}</p>
 <h2 id="co-title" class="h2">{e(co["title"])}</h2>
 <div class="co-grid">
 <div class="prose light">{paras}</div>
@@ -247,8 +247,13 @@ def sona_embed(s, placement, title=None, body=None, heading_id='so-title', tag='
     return f'''<div class="sona-block" data-sona-placement="{e(placement)}">
 <{tag} id="{heading_id}" class="sona-title">{e(title or so["title"])}</{tag}>
 <p class="sona-body">{e(body or so["body"])}</p>
-<div class="sona-frame"><div data-sonaverse-inline></div></div>
+<div class="sona-frame">
+<div class="sona-wait" aria-hidden="true"><span class="sona-dot"></span><span class="sona-wait-text">Waking up my sona…</span></div>
+<p class="sona-fail" hidden>My sona couldn't load here. <a href="{e(s["contact"]["url"])}" rel="noopener">{e(s["contact"]["label"])} instead <span aria-hidden="true">↗</span></a></p>
+<div data-sonaverse-inline></div>
+</div>
 <script src="{e(em["script"])}" data-sona="{e(em["id"])}" async></script>
+<script>/* after 12s the waiting note becomes a fallback link; a loaded sona covers it */{{const f=document.currentScript.previousElementSibling.previousElementSibling;setTimeout(()=>{{f.querySelector('.sona-wait').hidden=true;f.querySelector('.sona-fail').hidden=false;}},12000);}}</script>
 </div>'''
 
 
@@ -256,7 +261,13 @@ SONA_CSS = '''
 .sona-block{max-width:880px;margin:0 auto;text-align:center}
 .sona-title{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:#1d1d1f;text-wrap:balance}
 .sona-body{margin:20px auto 0;max-width:600px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:#6e6e73}
-.sona-frame{margin-top:40px;text-align:left;min-height:120px}
+.sona-frame{margin-top:40px;text-align:left;min-height:330px;position:relative;border-radius:24px;background:#f5f5f7}
+.sona-frame:has(iframe){background:transparent}
+.sona-frame [data-sonaverse-inline]{position:relative;z-index:1}
+.sona-wait,.sona-fail{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-size:17px;color:#6e6e73}
+.sona-wait[hidden],.sona-fail[hidden]{display:none}
+.sona-dot{width:10px;height:10px;border-radius:50%;background:#e8590c;animation:sona-pulse 1.4s ease-in-out infinite}
+@keyframes sona-pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 '''
 
 
@@ -287,7 +298,7 @@ def footer(c, s):
 <ul role="list">{soc}</ul>
 </nav>
 </div>
-<div class="wrap foot-small"><p>© Jules Saunders. No ad tracking. <a href="/privacy">Privacy</a> · <a href="/privacy#cookies">Cookie settings</a></p></div>
+<div class="wrap foot-small"><p>© Jules Saunders. Analytics only with your consent. <a href="/privacy">Privacy</a> · <a href="/privacy#cookies">Cookie settings</a></p></div>
 </footer>'''
 
 
@@ -362,7 +373,7 @@ a:hover{text-decoration:underline}
 .pshot{margin:0 0 12px;width:100%;border-radius:20px;overflow:hidden;background:#f5f5f7}
 .pname{margin:0;display:flex;align-items:center;gap:12px;font-size:32px;line-height:1.1;letter-spacing:-.035em;font-weight:700}
 .pdesc{margin:0;font-size:17px;line-height:1.55;color:#424245;flex:1}
-.status{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1d8a3a;padding:6px 12px;border-radius:999px;background:#eef7f0}
+.status{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1a7531;padding:6px 12px;border-radius:999px;background:#eef7f0}
 
 /* 5 follow */
 .follow{padding:120px 0;border-top:1px solid #d2d2d7}
@@ -383,6 +394,7 @@ a:hover{text-decoration:underline}
 /* 6 commercial */
 .commercial{background:#000;color:#f5f5f7;padding:140px 0}
 .commercial .h2{color:#fff}
+.commercial .eyebrow{color:#a1a1a6}
 .co-grid{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px 80px;align-items:start}
 .prose.light p{color:#d2d2d7}
 .caps{list-style:none;margin:0;padding:0;border-top:1px solid #333336}
@@ -416,6 +428,10 @@ a:hover{text-decoration:underline}
 }
 @media (max-width:600px){
  .wrap{padding:0 20px}
+ .foot-cols ul{gap:0}
+ .foot-cols a,.foot-small a{display:inline-block;padding:11px 0;min-width:44px}
+ .more,.top-link,.prose a{display:inline-block;padding-block:10px;margin-block:-10px}
+ .foot-cols a,.foot-small a{padding:12px 0}
  .intro{padding:56px 0 80px}
  .story,.follow{padding:88px 0}
  .philosophy,.commercial{padding:96px 0}
@@ -601,7 +617,7 @@ def privacy():
 <p>Fonts are served by Google Fonts, which receives your IP address when your browser requests them.</p>
 <p>The home page includes a conversation with my sona, provided by Sonaverse. When it loads, your browser contacts sonaverse.ai, and anything you type or say to the sona is handled by Sonaverse under its own policy.</p>
 <p>Links to other sites, including Kybernaut, Sonaverse, Daring Exploit and social networks, are governed by those sites' own policies.</p>
-<p>If you have a question about this site and your data, please get in touch through <a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>.</p>
+<p>If you have a question about this site and your data, please get in touch through <a href="https://daringexploit.com/#contact" rel="noopener">Daring Exploit</a>.</p>
 </div>
 </main>'''
     foot = footer(c, s)
