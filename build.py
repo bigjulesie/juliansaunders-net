@@ -23,6 +23,40 @@ def contact_btn(size=17, h=48, light=False):
     return (f'<a class="btn" href="{html.escape(CONTACT["url"])}" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: {h}px; padding: 0 26px; '
             f'border-radius: 999px; background: {bg}; color: {fg}; font-size: {size}px; font-weight: 500">{html.escape(CONTACT["label"])} <span aria-hidden="true">↗</span></a>')
 GRADIENT = 'background: linear-gradient(92deg, #f59f00 0%, #e8590c 45%, #d6336c 100%); -webkit-background-clip: text; background-clip: text; color: transparent'
+
+# ---------- one-pager alignment (16 Dec 2026) ----------
+# Brings the A4 services one-pager onto the site: concrete deliverables per stage, credibility line,
+# portrait, "I build, not just advise." ventures row, direct email.
+EMAIL = CONTACT.get('email', '')
+CRED = ("I've founded and sold creative agencies, taken a company from first idea to IPO, "
+        "and raised millions for technology ventures through to exit.")
+CRED_SOFT = "Several began on a kitchen table, so I know where to put the energy to get results."
+# One order everywhere (matches the one-pager): ventures first, practice, then the product still in development.
+VENTURES = [
+    ('sonaverse', 'Sonaverse', 'https://sonaverse.ai', 'sonaverse.ai', '/ventures/sonaverse.svg'),
+    ('lovesunny', 'Love Sunny', 'https://lovesunny.me', 'lovesunny.me', '/ventures/love-sunny.png'),
+    ('kybernaut', 'Kybernaut', 'https://kybernaut.app', 'kybernaut.app', '/ventures/kybernaut.svg'),
+    ('mktgxploit', 'mktgXploit', 'https://marketingexploit.com', 'marketingexploit.com', '/ventures/mktgxploit.svg'),
+    ('daringexploit', 'Daring Exploit', 'https://daringexploit.com', 'daringexploit.com', '/ventures/daring-exploit.svg'),
+    ('hummo', 'Hummo', 'https://gethummo.com', 'gethummo.com', '/ventures/hummo.svg'),
+]
+ICON = {k: icon for k, _, _, _, icon in VENTURES}
+def email_link(color='inherit'):
+    return f'<a class="mail" href="mailto:{html.escape(EMAIL)}" style="color: {color}">{html.escape(EMAIL)}</a>' if EMAIL else ''
+def ventures_row():
+    items = ''.join(
+        f'<li><a class="vt" href="{u}" rel="noopener"{creator_track(k)}>'
+        f'<img src="{icon}" alt="" width="48" height="48">'
+        f'<span class="vt-name">{n}</span><span class="vt-url">{d}</span></a></li>'
+        for k, n, u, d, icon in VENTURES)
+    return ('<section class="ventures" aria-labelledby="build-not-advise" style="max-width: 1120px; margin: 0 auto; padding: 140px 24px 0">'
+            '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">'
+            '<h2 id="build-not-advise" style="margin: 0; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700">I build, <span style="color: #86868b">not just advise.</span></h2>'
+            '<p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.5; color: #424245">Ventures and products I\'ve founded and built. <a href="/building" style="font-weight: 500">See what I\'m building ›</a></p>'
+            '</div>'
+            f'<ul class="vt-grid">{items}</ul></section>')
+def creator_track(k):
+    return creator.track('Project Click', project=k, placement='ventures_row')
 def body(src):
     m = re.search(r'</helmet>\s*(.*)</x-dc>', src, re.S); return m.group(1)
 def styles(src):
@@ -36,6 +70,58 @@ def cut(s, start, end, count=1):
     for _ in range(count):
         i = s.index(start); j = s.index(end, i) + len(end); s = s[:i] + s[j:]
     return s
+
+
+VT_CSS = """
+.vt-grid{list-style:none;margin:56px 0 0;padding:28px 0 0;border-top:1px solid #d2d2d7;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.vt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#1d1d1f;text-decoration:none !important}
+.vt img{width:48px;height:48px;object-fit:contain;margin-bottom:14px;border-radius:12px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.vt-name{font-size:17px;font-weight:600;letter-spacing:-0.01em;transition:color .2s ease}
+.vt-url{font-size:14px;color:#6e6e73;overflow-wrap:anywhere}.vt-grid li{min-width:0}
+.vt:hover img{transform:translateY(-3px)}.vt:hover .vt-name{color:#0066cc}
+@media (max-width:900px){.vt-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
+@media (max-width:480px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+"""
+HOME_CSS = """
+.stage-list{list-style:none;margin:12px 0 0;padding:0;border-bottom:1px solid #d2d2d7}
+.stage-list a{display:grid;grid-template-columns:28px 96px minmax(0,1fr) 16px;align-items:baseline;gap:12px;min-height:56px;padding:16px 0;border-top:1px solid #d2d2d7;color:#1d1d1f;text-decoration:none !important}
+.sl-num{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#c2410c}
+.sl-name{font-size:17px;font-weight:650;letter-spacing:-0.01em}
+.sl-lead{font-size:17px;color:#6e6e73;transition:color .2s ease}
+.sl-go{font-size:20px;color:#86868b;transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s ease}
+.stage-list a:hover .sl-lead{color:#1d1d1f}.stage-list a:hover .sl-go{color:#0066cc;transform:translateX(3px)}
+@media (max-width:600px){.stage-list a{grid-template-columns:28px minmax(0,1fr) 16px;row-gap:2px}.sl-lead{grid-column:2}.sl-go{grid-column:3;grid-row:1}}
+"""
+WT_CSS = VT_CSS + """
+.wt-hero{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px 80px;align-items:end}
+.wt-portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 20%;border-radius:28px;background:#f5f5f7}
+@media (max-width:860px){.wt-hero{grid-template-columns:1fr}.wt-portrait{max-width:280px;aspect-ratio:1;grid-row:1}}
+.stages{list-style:none;margin:80px 0 0;padding:56px 48px 64px;border-radius:32px;background:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.st{position:relative;padding:36px 32px 0 0;border-top:1px solid #d2d2d7;display:flex;flex-direction:column;scroll-margin-top:96px}
+.st:last-child{padding-right:0}
+.st::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#c2410c;box-shadow:0 0 0 4px #fff}
+.st:target::before{box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(194,65,12,.25)}
+.st-num{margin:0;display:flex;gap:10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#6e6e73}
+.st-num span{color:#c2410c}
+.st h3{margin:14px 0 0;font-size:clamp(22px,2.1vw,26px);line-height:1.15;letter-spacing:-0.025em;font-weight:700}
+@supports (grid-template-rows:subgrid){@media (min-width:961px){.st{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.st-label{align-self:end}}}
+.st-desc{margin:14px 0 0;font-size:16px;line-height:1.55;color:#424245}
+.st-label{margin:28px 0 12px;font-size:13px;font-weight:600;color:#6e6e73}
+.st ul{list-style:none;margin:0;padding:0}
+.st ul li{position:relative;padding:11px 0 11px 18px;border-top:1px solid #e8e8ed;font-size:16px;line-height:1.35;font-weight:500}
+.st ul li::before{content:"";position:absolute;left:0;top:18px;width:5px;height:5px;border-radius:50%;background:#c2410c}
+.js-reveal .st{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js-reveal .stages.in .st{opacity:1;transform:none}
+.js-reveal .stages.in .st:nth-child(2){transition-delay:.08s}.js-reveal .stages.in .st:nth-child(3){transition-delay:.16s}.js-reveal .stages.in .st:nth-child(4){transition-delay:.24s}
+@media (max-width:960px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}.st:nth-child(2){padding-right:0}}
+@media (max-width:600px){.stages{grid-template-columns:1fr;padding:40px 24px 48px;row-gap:40px}.st{padding-right:0}.st h3{min-height:0}}
+@media (prefers-reduced-motion:reduce){.js-reveal .st{opacity:1;transform:none}}
+"""
+REVEAL = """<script>
+(()=>{const o=document.querySelector('.stages');if(!o||!('IntersectionObserver' in window)||location.hash)return;
+document.documentElement.classList.add('js-reveal');
+new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){o.classList.add('in');io.disconnect();}}),{threshold:.15}).observe(o);})();
+</script>"""
 
 # ---------- Nav ----------
 NAV_ITEMS = [('building', 'Building', '/building'), ('working', 'Working together', '/working-together'), ('manifesto', 'Manifesto', '/manifesto')]
@@ -52,12 +138,12 @@ def nav(active):
 # ---------- Footer ----------
 def footer():
     s = body(read('Footer.dc.html'))
-    s = re.sub(r'<div style="display: flex; flex-wrap: wrap; gap: 12px">.*?</div>', '<div style="display: flex; flex-wrap: wrap; gap: 12px">' + contact_btn(15, 44) + '</div>', s, count=1, flags=re.S)  # subscribe: later
+    s = re.sub(r'<div style="display: flex; flex-wrap: wrap; gap: 12px">.*?</div>', '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">' + contact_btn(15, 44) + (f'<span style="font-size: 15px; color: #6e6e73">or email {email_link("#1d1d1f")}</span>' if EMAIL else '') + '</div>', s, count=1, flags=re.S)  # subscribe: later
     s = sub1(s, 'The future is ours to design. <span style="color: #86868b">Let\'s talk about yours.</span>', 'Have an idea worth exploring? <span style="color: #6e6e73">Let\'s talk about it.</span>')
     s = s.replace('<a href="Thinking.dc.html">Thinking</a>', '').replace('<a href="About.dc.html">About</a>', '')
     s = s.replace('href="https://marketingexploit.com"', 'href="https://marketingexploit.com"')
     s = s.replace('<a href="WorkingTogether.dc.html">Daring Exploit</a>', '<a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>')
-    s = s.replace('<a href="Building.dc.html">Hummo</a><a href="Building.dc.html">Kybernaut</a>', '<a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a>')
+    s = re.sub(r'(<p[^>]*>Ventures</p>\s*).*?(\s*</div>)', lambda m: m.group(1) + ''.join(f'<a href="{u}" rel="noopener">{n}</a>' for _, n, u, _, _ in VENTURES) + m.group(2), s, count=1, flags=re.S)
     # drop "Conversation" and "Elsewhere" columns (sona, contact, subscribe, social links: later)
     s = re.sub(r'<div style="display: flex; flex-direction: column; gap: 6px">\s*<p[^>]*>Conversation</p>.*?</div>\s*', '', s, flags=re.S)
     # "Elsewhere": social profiles from creators/shared.json, so every page lists the same channels
@@ -99,7 +185,8 @@ img{{max-width:100%}}
 :focus-visible{{outline:3px solid #0071e3;outline-offset:3px}}
 .skip{{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font:500 15px Geist,system-ui,sans-serif;text-decoration:none}}
 .skip:focus{{top:12px}}
-@media (max-width:600px){{main a:not(.btn):not(.stage):not(.card){{display:inline-block;padding-block:10px;margin-block:-10px}}main button{{min-height:44px}}.js-foot a{{display:inline-block;padding:12px 0;min-width:44px}}.js-foot div[style*="flex-direction: column"]{{gap:0 !important}}.js-nav nav > div{{column-gap:20px !important}}}}
+.mail{{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+@media (max-width:600px){{main a:not(.btn):not(.stage):not(.card):not(.vt):not(.sl){{display:inline-block;padding-block:10px;margin-block:-10px}}main button{{min-height:44px}}.js-foot a{{display:inline-block;padding:12px 0;min-width:44px}}.js-foot div[style*="flex-direction: column"]{{gap:0 !important}}.js-nav nav > div{{column-gap:20px !important}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none !important;transition:none !important}}}}
 {css}
 </style>
@@ -189,8 +276,31 @@ for st in ['Discover', 'Design', 'Realise', 'Evolve']:
              f'<li><a class="stage" href="/working-together#{st.lower()}">{st}</a></li>')
 s = sub1(s, '<p style="margin: 16px 0 0"><a class="btn" href="WorkingTogether.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Working together</a></p>',
          '<p style="margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">' + contact_btn() + '<a href="/working-together" style="font-size: 17px; font-weight: 500">How we could work together ›</a></p>')
+
+# ---- one-pager alignment (16 Dec 2026) ----
+s = sub1(s, 'turn ideas into reality.</span></p>\n</div>\n<aside',
+         'turn ideas into reality.</span></p>\n<p class="cred" style="margin: 20px 0 0; font-size: 17px; line-height: 1.55; color: #424245">' + CRED + ' <span style="color: #6e6e73">' + CRED_SOFT + '</span></p></div>\n</div>\n<aside')
+s = sub1(s, '<p style="margin: 0; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500">I\'m Jules Saunders.',
+         '<div><p style="margin: 0; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500">I\'m Jules Saunders.')
+# venture tiles: the real marks
+for name, k in [('Sonaverse', 'sonaverse'), ('Love Sunny', 'lovesunny'), ('Hummo', 'hummo'), ('Kybernaut', 'kybernaut'), ('mktgXploit', 'mktgxploit')]:
+    s, n = re.subn(r'<span aria-hidden="true" style="display: block; width: 44px; height: 44px;[^"]*"></span>(\s*<h3[^>]*>' + re.escape(name) + '</h3>)',
+                   lambda m: f'<img src="{ICON[k]}" alt="" width="48" height="48" style="display: block; width: 48px; height: 48px; object-fit: contain; border-radius: 10px; margin-bottom: 24px">' + m.group(1), s)
+    assert n == 1, name
+s = sub1(s, '<h3 style="margin: 24px 0 0; font-size: 48px; letter-spacing: -0.04em; font-weight: 700">Daring Exploit</h3>',
+         '<h3 style="margin: 24px 0 0; display: flex; align-items: center; gap: 16px; font-size: 48px; letter-spacing: -0.04em; font-weight: 700"><img src="' + ICON['daringexploit'] + '" alt="" width="48" height="48" style="width: 48px; height: 48px">Daring Exploit</h3>')
+# "What could we create together?": each stage with its promise, linking to its column on Working together
+STAGES = [('Discover', "Identify what's possible."), ('Design', 'Determine what should exist.'), ('Realise', 'Make it happen.'), ('Evolve', 'Explore what you could become.')]
+s, n = re.subn(r'<ol aria-label="How an engagement can unfold"[^>]*>.*?</ol>',
+    '<ol class="stage-list" aria-label="How an engagement can unfold">' + ''.join(
+        f'<li><a class="sl" href="/working-together#{st.lower()}"><span class="sl-num">0{i+1}</span><span class="sl-name">{st}</span><span class="sl-lead">{lead}</span><span class="sl-go" aria-hidden="true">›</span></a></li>'
+        for i, (st, lead) in enumerate(STAGES)) + '</ol>', s, flags=re.S)
+assert n == 1
+V['gomL']['url'] = 'kybernaut.app'; V['hummo']['url'] = 'gethummo.com'
+script = script.replace("const V=", "const V=", 1)
+script = '<script>\nconst V=' + json.dumps(V, ensure_ascii=False) + script[script.index(';\nconst d='):]
 s = inject(s, 'home') + dialog
-css = styles(src) + creator.SONA_CSS + '\n.stage{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#1d1d1f;font-size:15px;font-weight:500}.stage:hover{background:#1d1d1f;color:#fff;text-decoration:none}' + '\ndialog::backdrop{background:rgba(0,0,0,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}\ndialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}'
+css = styles(src) + creator.SONA_CSS + HOME_CSS + '\n.stage{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#1d1d1f;font-size:15px;font-weight:500}.stage:hover{background:#1d1d1f;color:#fff;text-decoration:none}' + '\ndialog::backdrop{background:rgba(0,0,0,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}\ndialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}'
 page('index', 'Jules Saunders: founder, designer, technologist', 'The future is a design opportunity. Jules Saunders is a founder, designer and technologist exploring what becomes possible when human creativity leads and technology enables.', css, fix(s), script)
 
 # ---------- Building ----------
@@ -221,6 +331,12 @@ s = sub1(s, '<span style="padding: 8px 14px; border-radius: 999px; background: #
 s = sub1(s, '<div role="group" aria-label="Show" style="display: inline-flex; flex-wrap: wrap;', '<div class="segs" role="group" aria-label="Show" style="display: inline-flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto;')
 s = sub1(s, '>Explore working together</a>', '>How we could work together</a>')
 s = sub1(s, '<span style="color: #1d8a3a">● IN DEVELOPMENT', '<span style="color: #1a7531">● IN DEVELOPMENT')
+
+# ---- one-pager alignment (16 Dec 2026) ----
+s = sub1(s, 'gameofyourlife.net ↗</a>', 'kybernaut.app ↗</a>')
+s = sub1(s, 'href="https://gameofyourlife.net"', 'href="https://kybernaut.app"')
+s = sub1(s, '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">It is an exploration of reliability, simplicity and confidence as fundamental qualities of good design.</p>\n',
+         '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #424245">It is an exploration of reliability, simplicity and confidence as fundamental qualities of good design.</p>\n<p style="margin: 0"><a href="https://gethummo.com" rel="noopener" style="font-size: 17px; font-weight: 500">gethummo.com ↗</a></p>\n')
 s = inject(s, 'building')
 css = styles(src) + '''
 .seg{min-height:36px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:500;cursor:pointer;background:transparent;color:#424245}
@@ -253,23 +369,48 @@ s = s.replace('<a class="btn" href="Contact.dc.html" style="display: inline-flex
 # ---- design critique fixes (11 Dec 2026) ----
 s = sub1(s, '<span style="color: #e8590c">what\'s next.</span>', '<span style="' + GRADIENT + '">what\'s next.</span>')
 s = sub1(s, '<div role="tablist" aria-label="Ways I can help" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));', '<div class="tabs" role="tablist" aria-label="Ways I can help" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));')
+
+# ---- one-pager alignment (16 Dec 2026) ----
+# Hero: lead, credibility line and the stage portrait side by side
+i = s.index('<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px">')
+j = s.index('</section>', i); k = s.rindex('</div>', i, j)
+s = s[:i] + """<div class="wt-hero">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: clamp(21px, 2.2vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">I work with ambitious people and organisations who want to explore new opportunities, develop distinctive propositions and turn ideas into commercially valuable products and experiences.</p>
+<p class="cred" style="margin: 0; padding-top: 28px; border-top: 1px solid #d2d2d7; font-size: 19px; line-height: 1.5; font-weight: 500; color: #1d1d1f">""" + CRED + """ <span style="color: #6e6e73">""" + CRED_SOFT + """</span></p>
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.6; color: #424245">
+<p style="margin: 0">My experience spans entrepreneurship, strategic design, product leadership and technology. I am equally comfortable exploring the future of a business and working through the details of the product that could help realise it.</p>
+<p style="margin: 0">I bring these capabilities together through <a href="https://daringexploit.com" rel="noopener" style="color: #1d1d1f; font-weight: 600">Daring Exploit</a>, my independent professional practice.</p>
+</div>
+</div>
+<img class="wt-portrait" src="/creators/kybernaut/portrait.jpg" alt="Jules Saunders speaking on stage" width="792" height="990">
+""" + s[k:]
+# Stages: all four at once, with what I can take on in each (replaces the tabs)
+DELIVER = {'Discover': ['AI opportunity workshops', 'Opportunity maps', 'Business cases', 'Innovation strategy'],
+           'Design': ['Positioning and naming', 'Brand narrative', 'Service design', 'Clickable prototypes'],
+           'Realise': ['MVP design and build', 'AI agents and assistants', 'Technical direction', 'Launch and growth'],
+           'Evolve': ['Product audits', 'Reinvention roadmaps', 'Fractional leadership', 'Commercial partnerships']}
+cols = ''.join(f"""<li class="st" id="{x['name'].lower()}">
+<p class="st-num"><span>0{n+1}</span>{x['name']}</p>
+<h3>{x['lead']}</h3>
+<p class="st-desc">{x['desc']}</p>
+<p class="st-label">What I can take on</p>
+<ul>{''.join(f'<li>{d}</li>' for d in DELIVER[x['name']])}</ul>
+</li>""" for n, x in enumerate(S))
+i = s.index('<div style="margin-top: 80px; border-radius: 32px; background: #fff; padding: 16px 16px 0">')
+j = s.index('</section>', i); k = s.rindex('</div>', i, j)
+s = s[:i] + '<ol class="stages" aria-label="Ways I can help">' + cols + '</ol>\n' + s[k:]
+s = sub1(s, 'That\'s where I can help.</p>', 'That\'s where I can help. <span style="color: #86868b">Stage by stage.</span></p>')
+# "I build, not just advise." before "How I work."
+i = s.index('<section style="max-width: 1120px; margin: 0 auto; padding: 140px 24px">\n<div style="display: flex; flex-wrap: wrap; gap: 48px 80px">')
+s = s[:i] + ventures_row() + s[i:]
+# Direct email under the contact button
+s = sub1(s, 'Opens the contact form at Daring Exploit, my professional practice. I reply personally.</span>',
+         'Opens the contact form at Daring Exploit, my professional practice. Or email ' + email_link('#f5f5f7') + '. I reply personally.</span>')
 s = inject(s, 'working')
 css = styles(src) + '''
-.tab{min-height:72px;padding:16px 24px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;text-align:left;font:inherit;font-size:21px;font-weight:650;letter-spacing:-0.02em;cursor:pointer;color:#86868b}
-.tab[aria-selected="true"]{border-bottom-color:#e8590c;color:#1d1d1f}
-@media (max-width:600px){#panel{padding:40px 16px 48px !important}
-.tabs{display:flex !important;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;min-height:64px;padding:12px 8px;font-size:16px}}'''
-script = '<script>\nconst S=' + json.dumps(S, ensure_ascii=False) + ''';
-const tabs=[...document.querySelectorAll('[data-tab]')],panel=document.getElementById('panel');
-function pick(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;});
-panel.setAttribute('aria-labelledby','tab-'+i);document.getElementById('p-lead').textContent=S[i].lead;document.getElementById('p-desc').textContent=S[i].desc;
-const ul=document.getElementById('p-items');ul.replaceChildren(...S[i].items.map(x=>{const li=document.createElement('li');li.style.cssText='padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500';li.textContent=x;return li;}));
-panel.classList.remove('panel');void panel.offsetWidth;panel.classList.add('panel');if(focus)tabs[i].focus();}
-const fromHash=()=>{const i=S.findIndex(x=>x.name.toLowerCase()===location.hash.slice(1));if(i>=0){pick(i);panel.closest('section').scrollIntoView();}};
-window.addEventListener('hashchange',fromHash);fromHash();
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick((i+1)%tabs.length,1);if(e.key==='ArrowLeft')pick((i+tabs.length-1)%tabs.length,1);});});
-</script>'''
+''' + WT_CSS
+script = REVEAL
 page('working-together', 'Working together · Jules Saunders', 'From the first question to the working product. Jules Saunders works with ambitious people and organisations through Daring Exploit, his independent professional practice.', css, fix(s), script)
 
 # ---------- Manifesto ----------

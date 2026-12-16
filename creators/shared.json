@@ -11,7 +11,8 @@
   "contact": {
     "label": "Start a conversation",
     "url": "https://daringexploit.com/#contact",
-    "note": "Single contact action for every page (Daring Exploit contact form)."
+    "note": "Single contact action for every page (Daring Exploit contact form).",
+    "email": "jules@daringexploit.com"
   },
   "social": [
     {
@@ -41,8 +42,8 @@
     {
       "id": "youtube",
       "label": "YouTube",
-      "handle": "@juliansaundersstudio",
-      "url": "https://www.youtube.com/@juliansaundersstudio"
+      "handle": "@julessaundersstudio",
+      "url": "https://www.youtube.com/@julessaundersstudio"
     }
   ],
   "philosophy": {
@@ -108,7 +109,7 @@
         "color": "#c4264f",
         "mark": "ring",
         "desc": "Kybernaut turns the ideas in Dan Koe's article about consciously redesigning your life into an experience you can play.",
-        "url": "https://gameofyourlife.net",
+        "url": "https://kybernaut.app",
         "image": ""
       }
     ]
