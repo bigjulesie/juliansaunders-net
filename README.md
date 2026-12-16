@@ -12,6 +12,10 @@ Left out until their text and decisions are ready: About, Thinking, Contact, Son
 
 Every "Start a conversation" button and link (home, Working together, Manifesto, Building, footers, /privacy, creator pages) uses `creators/shared.json` "contact". Change the label or URL there to point it somewhere else, such as an email address.
 
+## Ventures and services
+
+The order, addresses and icons of the ventures (`public/ventures/`) are set once in `build.py` `VENTURES` and used by the footer and the "I build, not just advise." row on Working together. Services are described only on daringexploit.com: the personal site is about Jules (track record, ventures, thinking) and Working together hands client work off to Daring Exploit. The Hummo icon is a placeholder until the real one is supplied. The direct email is `creators/shared.json` "contact.email".
+
 ## Creator landing pages
 
 `/kybernaut` is the first of a reusable creator landing page template for visitors arriving from independent products.

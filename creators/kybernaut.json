@@ -2,7 +2,7 @@
   "slug": "kybernaut",
   "product": "kybernaut",
   "product_name": "Kybernaut",
-  "product_url": "https://gameofyourlife.net",
+  "product_url": "https://kybernaut.app",
   "seo": {
     "title": "Jules Saunders — The Creator Behind Kybernaut",
     "description": "Meet Jules Saunders, the founder, designer and technologist behind Kybernaut. Exploring how human imagination, design and technology can shape our future.",
@@ -43,7 +43,7 @@
     "links": [
       {
         "label": "Explore Kybernaut",
-        "url": "https://gameofyourlife.net",
+        "url": "https://kybernaut.app",
         "track": "Project Click",
         "data": {
           "project": "kybernaut",

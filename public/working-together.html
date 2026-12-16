@@ -34,7 +34,8 @@ img{max-width:100%}
 :focus-visible{outline:3px solid #0071e3;outline-offset:3px}
 .skip{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font:500 15px Geist,system-ui,sans-serif;text-decoration:none}
 .skip:focus{top:12px}
-@media (max-width:600px){main a:not(.btn):not(.stage):not(.card){display:inline-block;padding-block:10px;margin-block:-10px}main button{min-height:44px}.js-foot a{display:inline-block;padding:12px 0;min-width:44px}.js-foot div[style*="flex-direction: column"]{gap:0 !important}.js-nav nav > div{column-gap:20px !important}}
+.mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:600px){main a:not(.btn):not(.stage):not(.card):not(.vt):not(.sl){display:inline-block;padding-block:10px;margin-block:-10px}main button{min-height:44px}.js-foot a{display:inline-block;padding:12px 0;min-width:44px}.js-foot div[style*="flex-direction: column"]{gap:0 !important}.js-nav nav > div{column-gap:20px !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
 body{margin:0;background:#fff}
@@ -44,11 +45,26 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .panel{animation:fade .5s cubic-bezier(.2,.8,.2,1) both}
 
-.tab{min-height:72px;padding:16px 24px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;text-align:left;font:inherit;font-size:21px;font-weight:650;letter-spacing:-0.02em;cursor:pointer;color:#86868b}
-.tab[aria-selected="true"]{border-bottom-color:#e8590c;color:#1d1d1f}
-@media (max-width:600px){#panel{padding:40px 16px 48px !important}
-.tabs{display:flex !important;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;min-height:64px;padding:12px 8px;font-size:16px}}
+
+.vt-grid{list-style:none;margin:56px 0 0;padding:28px 0 0;border-top:1px solid #d2d2d7;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.vt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#1d1d1f;text-decoration:none !important}
+.vt img{width:48px;height:48px;object-fit:contain;margin-bottom:14px;border-radius:12px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.vt-name{font-size:17px;font-weight:600;letter-spacing:-0.01em;transition:color .2s ease}
+.vt-url{font-size:14px;color:#6e6e73;overflow-wrap:anywhere}.vt-grid li{min-width:0}
+.vt:hover img{transform:translateY(-3px)}.vt:hover .vt-name{color:#0066cc}
+@media (max-width:900px){.vt-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
+@media (max-width:480px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.wt-hero{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px 80px;align-items:end}
+.wt-portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 20%;border-radius:28px;background:#f5f5f7}
+@media (max-width:860px){.wt-hero{grid-template-columns:1fr}.wt-portrait{max-width:280px;aspect-ratio:1;grid-row:1}}
+.de-card{margin-top:64px;padding:48px;border-radius:32px;background:#fff;display:grid;grid-template-columns:64px minmax(0,1fr);gap:24px 32px;align-items:start}
+.de-card img{width:64px;height:64px}
+.de-card h3{margin:0;font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-0.03em;font-weight:700}
+.de-card p{margin:16px 0 0;max-width:640px;font-size:19px;line-height:1.5;color:#424245}
+.de-actions{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+@media (max-width:600px){.de-card{grid-template-columns:1fr;padding:32px 24px}.de-card img{width:52px;height:52px}}
+
 </style>
 </head>
 <body>
@@ -67,12 +83,16 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <section style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 100px">
 <p style="margin: 0 0 24px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #6e6e73">WORKING TOGETHER</p>
 <h1 style="margin: 0; font-size: clamp(56px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 700">Designing <span style="background: linear-gradient(92deg, #f59f00 0%, #e8590c 45%, #d6336c 100%); -webkit-background-clip: text; background-clip: text; color: transparent">what's next.</span></h1>
-<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px">
-<p style="margin: 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">I work with ambitious people and organisations who want to explore new opportunities, develop distinctive propositions and turn ideas into commercially valuable products and experiences.</p>
+<div class="wt-hero">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: clamp(21px, 2.2vw, 24px); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500">I work with ambitious people and organisations who want to explore new opportunities, develop distinctive propositions and turn ideas into commercially valuable products and experiences.</p>
+<p class="cred" style="margin: 0; padding-top: 28px; border-top: 1px solid #d2d2d7; font-size: 19px; line-height: 1.5; font-weight: 500; color: #1d1d1f">I've founded and sold creative agencies, taken a company from first idea to IPO, and raised millions for technology ventures through to exit. <span style="color: #6e6e73">Several started on my kitchen table, so I know where to put the energy to get results.</span></p>
 <div style="display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.6; color: #424245">
 <p style="margin: 0">My experience spans entrepreneurship, strategic design, product leadership and technology. I am equally comfortable exploring the future of a business and working through the details of the product that could help realise it.</p>
-<p style="margin: 0">I bring these capabilities together through <strong style="color: #1d1d1f; font-weight: 600">Daring Exploit</strong>, my independent professional practice.</p>
+<p style="margin: 0">I bring these capabilities together through <a href="https://daringexploit.com" rel="noopener" style="color: #1d1d1f; font-weight: 600">Daring Exploit</a>, my independent professional practice.</p>
 </div>
+</div>
+<img class="wt-portrait" src="/creators/kybernaut/portrait.jpg" alt="Jules Saunders speaking on stage" width="792" height="990">
 </div>
 </section>
 
@@ -83,27 +103,13 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 0">The most interesting opportunities rarely fit neatly into a single professional discipline. They require an understanding of people, markets, commercial models, design and technology, together with the ability to bring those elements into a coherent whole.</p>
 <p style="margin: 0">Artificial intelligence is making it possible to move from imagination to implementation with extraordinary speed. But recognising the right opportunity, developing a distinctive proposition and making the right decisions remain fundamentally important.</p>
 </div>
-<p style="margin: 56px 0 0; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.035em; font-weight: 650">That's where I can help.</p>
+<p style="margin: 56px 0 0; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.035em; font-weight: 650">That's where Daring Exploit comes in.</p>
 
-<div style="margin-top: 80px; border-radius: 32px; background: #fff; padding: 16px 16px 0">
-<div class="tabs" role="tablist" aria-label="Ways I can help" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-bottom: 1px solid #e8e8ed">
-<button class="tab" role="tab" type="button" id="tab-0" aria-controls="panel" aria-selected="true" tabindex="0" data-tab="0"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">01</span><span style="display: block; margin-top: 6px">Discover</span></button><button class="tab" role="tab" type="button" id="tab-1" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="1"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">02</span><span style="display: block; margin-top: 6px">Design</span></button><button class="tab" role="tab" type="button" id="tab-2" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="2"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">03</span><span style="display: block; margin-top: 6px">Realise</span></button><button class="tab" role="tab" type="button" id="tab-3" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="3"><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">04</span><span style="display: block; margin-top: 6px">Evolve</span></button>
-</div>
-<div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-0" style="padding: 56px 40px 64px; display: flex; flex-wrap: wrap; gap: 40px 80px">
-<div style="flex: 1 1 420px">
-<p id="p-lead" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 700; color: #1d1d1f">Identify what’s possible.</p>
-<p id="p-desc" style="margin: 24px 0 0; font-size: 21px; line-height: 1.5; color: #424245">Explore emerging opportunities, challenge existing assumptions and establish new strategic directions.</p>
-</div>
-<div style="flex: 1 1 300px">
-<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; color: #6e6e73">Typically includes</p>
-<ul id="p-items" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0"><li style="padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500">Opportunity discovery</li><li style="padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500">Innovation strategy</li><li style="padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500">AI opportunities</li><li style="padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500">Commercial proposition development</li></ul>
-</div>
-</div>
-</div>
+<div class="de-card"><img src="/ventures/daring-exploit.svg" alt="" width="64" height="64"><div><p style="margin: 0 0 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">DARING EXPLOIT · AI PRODUCT STUDIO</p><h3>A small number of select engagements.</h3><p>Daring Exploit is where I take on client work, holding AI branding and positioning, product design and innovation, and user engagement and delivery in one pair of hands, from first spark to shipped product.</p><div class="de-actions"><a class="btn" href="https://daringexploit.com" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;daringexploit&quot;, &quot;placement&quot;: &quot;working_handoff&quot;}' style="display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Visit Daring Exploit <span aria-hidden="true">↗</span></a><a href="https://daringexploit.com/how-we-work" rel="noopener" style="font-size: 17px; font-weight: 500">See how I work there ›</a></div></div></div>
 </div>
 </section>
 
-<section style="max-width: 1120px; margin: 0 auto; padding: 140px 24px">
+<section class="ventures" aria-labelledby="build-not-advise" style="max-width: 1120px; margin: 0 auto; padding: 140px 24px 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px"><h2 id="build-not-advise" style="margin: 0; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700">I build, <span style="color: #86868b">not just advise.</span></h2><p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: #424245">Ventures and products I've founded and built. <a href="/building" style="font-weight: 500">See what I'm building ›</a></p></div><ul class="vt-grid"><li><a class="vt" href="https://sonaverse.ai" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;sonaverse&quot;, &quot;placement&quot;: &quot;ventures_row&quot;}'><img src="/ventures/sonaverse.svg" alt="" width="48" height="48"><span class="vt-name">Sonaverse</span><span class="vt-url">sonaverse.ai</span></a></li><li><a class="vt" href="https://lovesunny.me" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;lovesunny&quot;, &quot;placement&quot;: &quot;ventures_row&quot;}'><img src="/ventures/love-sunny.png" alt="" width="48" height="48"><span class="vt-name">Love Sunny</span><span class="vt-url">lovesunny.me</span></a></li><li><a class="vt" href="https://kybernaut.app" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;kybernaut&quot;, &quot;placement&quot;: &quot;ventures_row&quot;}'><img src="/ventures/kybernaut.svg" alt="" width="48" height="48"><span class="vt-name">Kybernaut</span><span class="vt-url">kybernaut.app</span></a></li><li><a class="vt" href="https://marketingexploit.com" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;mktgxploit&quot;, &quot;placement&quot;: &quot;ventures_row&quot;}'><img src="/ventures/mktgxploit.svg" alt="" width="48" height="48"><span class="vt-name">mktgXploit</span><span class="vt-url">marketingexploit.com</span></a></li><li><a class="vt" href="https://daringexploit.com" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;daringexploit&quot;, &quot;placement&quot;: &quot;ventures_row&quot;}'><img src="/ventures/daring-exploit.svg" alt="" width="48" height="48"><span class="vt-name">Daring Exploit</span><span class="vt-url">daringexploit.com</span></a></li><li><a class="vt" href="https://gethummo.com" rel="noopener" data-track="Project Click" data-track-data='{&quot;project&quot;: &quot;hummo&quot;, &quot;placement&quot;: &quot;ventures_row&quot;}'><img src="/ventures/hummo.svg" alt="" width="48" height="48"><span class="vt-name">Hummo</span><span class="vt-url">gethummo.com</span></a></li></ul></section><section style="max-width: 1120px; margin: 0 auto; padding: 140px 24px">
 <div style="display: flex; flex-wrap: wrap; gap: 48px 80px">
 <div style="flex: 1 1 360px">
 <h2 style="margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 700">How I work.</h2>
@@ -123,7 +129,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <p style="margin: 40px auto 0; max-width: 680px; font-size: 24px; line-height: 1.45; color: #a1a1a6">You don't necessarily need a brief, a specification or a fully formed idea. <span style="color: #f5f5f7">Some of the most interesting projects begin with a question, a frustration or a possibility that hasn't yet been explored.</span></p>
 <p style="margin: 40px 0 0; font-size: 32px; letter-spacing: -0.03em; font-weight: 650">Tell me what you're thinking.</p>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; align-items: center">
-<a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a><span style="flex-basis: 100%; font-size: 15px; color: #a1a1a6">Opens the contact form at Daring Exploit, my professional practice. I reply personally.</span>
+<a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a><span style="flex-basis: 100%; font-size: 15px; color: #a1a1a6">Opens the contact form at Daring Exploit, my professional practice. Or email <a class="mail" href="mailto:jules@daringexploit.com" style="color: #f5f5f7">jules@daringexploit.com</a>. I reply personally.</span>
 </div>
 </div>
 </section>
@@ -132,7 +138,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 <div style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 40px; border-bottom: 1px solid #d2d2d7">
 <p style="margin: 0; max-width: 560px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #1d1d1f">Have an idea worth exploring? <span style="color: #6e6e73">Let's talk about it.</span></p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a><span style="font-size: 15px; color: #6e6e73">or email <a class="mail" href="mailto:jules@daringexploit.com" style="color: #1d1d1f">jules@daringexploit.com</a></span></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding: 40px 0">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -141,11 +147,11 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Ventures</p>
-<a href="https://sonaverse.ai">Sonaverse</a><a href="https://lovesunny.me">Love Sunny</a><a href="/building#experiments">Hummo</a><a href="https://gameofyourlife.net" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com">mktgXploit</a><a href="https://daringexploit.com" rel="noopener">Daring Exploit</a>
+<a href="https://sonaverse.ai" rel="noopener">Sonaverse</a><a href="https://lovesunny.me" rel="noopener">Love Sunny</a><a href="https://kybernaut.app" rel="noopener">Kybernaut</a><a href="https://marketingexploit.com" rel="noopener">mktgXploit</a><a href="https://daringexploit.com" rel="noopener">Daring Exploit</a><a href="https://gethummo.com" rel="noopener">Hummo</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0 0 4px; font-weight: 600; color: #1d1d1f">Elsewhere</p>
-<a href="https://x.com/juliansaunders" rel="me noopener">X</a><a href="https://www.linkedin.com/in/juliandhsaunders" rel="me noopener">LinkedIn</a><a href="https://substack.com/@julessaunders" rel="me noopener">Substack</a><a href="https://www.instagram.com/julessaundersstudio" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@juliansaundersstudio" rel="me noopener">YouTube</a>
+<a href="https://x.com/juliansaunders" rel="me noopener">X</a><a href="https://www.linkedin.com/in/juliandhsaunders" rel="me noopener">LinkedIn</a><a href="https://substack.com/@julessaunders" rel="me noopener">Substack</a><a href="https://www.instagram.com/julessaundersstudio" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@julessaundersstudio" rel="me noopener">YouTube</a>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #d2d2d7; font-size: 12px">
@@ -157,17 +163,7 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 
 </div>
 
-<script>
-const S=[{"name": "Discover", "lead": "Identify what’s possible.", "color": "#1d1d1f", "desc": "Explore emerging opportunities, challenge existing assumptions and establish new strategic directions.", "items": ["Opportunity discovery", "Innovation strategy", "AI opportunities", "Commercial proposition development"]}, {"name": "Design", "lead": "Determine what should exist.", "color": "#1d1d1f", "desc": "Translate an opportunity into a compelling proposition, a coherent business model and a distinctive product or service experience.", "items": ["Strategic design", "Product strategy", "Customer experience", "Prototyping"]}, {"name": "Realise", "lead": "Make it happen.", "color": "#1d1d1f", "desc": "Move beyond theoretical possibilities and presentations to working products that can be experienced, tested and developed.", "items": ["AI-enabled engineering", "Digital product development", "MVPs", "Technical direction"]}, {"name": "Evolve", "lead": "Explore what you could become.", "color": "#1d1d1f", "desc": "Reconsider existing products, services and business models in the light of changing technologies, markets and human expectations.", "items": ["Product reinvention", "Strategic product leadership", "Commercial development"]}];
-const tabs=[...document.querySelectorAll('[data-tab]')],panel=document.getElementById('panel');
-function pick(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;});
-panel.setAttribute('aria-labelledby','tab-'+i);document.getElementById('p-lead').textContent=S[i].lead;document.getElementById('p-desc').textContent=S[i].desc;
-const ul=document.getElementById('p-items');ul.replaceChildren(...S[i].items.map(x=>{const li=document.createElement('li');li.style.cssText='padding: 14px 0; border-top: 1px solid #e8e8ed; font-size: 19px; font-weight: 500';li.textContent=x;return li;}));
-panel.classList.remove('panel');void panel.offsetWidth;panel.classList.add('panel');if(focus)tabs[i].focus();}
-const fromHash=()=>{const i=S.findIndex(x=>x.name.toLowerCase()===location.hash.slice(1));if(i>=0){pick(i);panel.closest('section').scrollIntoView();}};
-window.addEventListener('hashchange',fromHash);fromHash();
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick((i+1)%tabs.length,1);if(e.key==='ArrowLeft')pick((i+tabs.length-1)%tabs.length,1);});});
-</script>
+
 <div id="cookie-banner" class="cookie" role="region" aria-label="Cookies" hidden>
 <p>I'd like to use analytics cookies to see which ideas people find useful. <a href="/privacy">More</a></p>
 <div class="cookie-actions"><button type="button" data-consent="declined">Decline</button><button type="button" data-consent="accepted">Accept</button></div>
