@@ -52,7 +52,7 @@ def ventures_row():
     return ('<section class="ventures" aria-labelledby="build-not-advise" style="max-width: 1120px; margin: 0 auto; padding: 140px 24px 0">'
             '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">'
             '<h2 id="build-not-advise" style="margin: 0; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700">I build, <span style="color: #86868b">not just advise.</span></h2>'
-            '<p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.5; color: #424245">Ventures and products I\'ve founded and built. <a href="/building" style="font-weight: 500">See what I\'m building ›</a></p>'
+            '<p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: #424245">Ventures and products I\'ve founded and built. <a href="/building" style="font-weight: 500">See what I\'m building ›</a></p>'
             '</div>'
             f'<ul class="vt-grid">{items}</ul></section>')
 def creator_track(k):
@@ -82,46 +82,18 @@ VT_CSS = """
 @media (max-width:900px){.vt-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
 @media (max-width:480px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 """
-HOME_CSS = """
-.stage-list{list-style:none;margin:12px 0 0;padding:0;border-bottom:1px solid #d2d2d7}
-.stage-list a{display:grid;grid-template-columns:28px 96px minmax(0,1fr) 16px;align-items:baseline;gap:12px;min-height:56px;padding:16px 0;border-top:1px solid #d2d2d7;color:#1d1d1f;text-decoration:none !important}
-.sl-num{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#c2410c}
-.sl-name{font-size:17px;font-weight:650;letter-spacing:-0.01em}
-.sl-lead{font-size:17px;color:#6e6e73;transition:color .2s ease}
-.sl-go{font-size:20px;color:#86868b;transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s ease}
-.stage-list a:hover .sl-lead{color:#1d1d1f}.stage-list a:hover .sl-go{color:#0066cc;transform:translateX(3px)}
-@media (max-width:600px){.stage-list a{grid-template-columns:28px minmax(0,1fr) 16px;row-gap:2px}.sl-lead{grid-column:2}.sl-go{grid-column:3;grid-row:1}}
-"""
+HOME_CSS = ""
 WT_CSS = VT_CSS + """
 .wt-hero{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px 80px;align-items:end}
 .wt-portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 20%;border-radius:28px;background:#f5f5f7}
 @media (max-width:860px){.wt-hero{grid-template-columns:1fr}.wt-portrait{max-width:280px;aspect-ratio:1;grid-row:1}}
-.stages{list-style:none;margin:80px 0 0;padding:56px 48px 64px;border-radius:32px;background:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.st{position:relative;padding:36px 32px 0 0;border-top:1px solid #d2d2d7;display:flex;flex-direction:column;scroll-margin-top:96px}
-.st:last-child{padding-right:0}
-.st::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#c2410c;box-shadow:0 0 0 4px #fff}
-.st:target::before{box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(194,65,12,.25)}
-.st-num{margin:0;display:flex;gap:10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#6e6e73}
-.st-num span{color:#c2410c}
-.st h3{margin:14px 0 0;font-size:clamp(22px,2.1vw,26px);line-height:1.15;letter-spacing:-0.025em;font-weight:700}
-@supports (grid-template-rows:subgrid){@media (min-width:961px){.st{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.st-label{align-self:end}}}
-.st-desc{margin:14px 0 0;font-size:16px;line-height:1.55;color:#424245}
-.st-label{margin:28px 0 12px;font-size:13px;font-weight:600;color:#6e6e73}
-.st ul{list-style:none;margin:0;padding:0}
-.st ul li{position:relative;padding:11px 0 11px 18px;border-top:1px solid #e8e8ed;font-size:16px;line-height:1.35;font-weight:500}
-.st ul li::before{content:"";position:absolute;left:0;top:18px;width:5px;height:5px;border-radius:50%;background:#c2410c}
-.js-reveal .st{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.js-reveal .stages.in .st{opacity:1;transform:none}
-.js-reveal .stages.in .st:nth-child(2){transition-delay:.08s}.js-reveal .stages.in .st:nth-child(3){transition-delay:.16s}.js-reveal .stages.in .st:nth-child(4){transition-delay:.24s}
-@media (max-width:960px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}.st:nth-child(2){padding-right:0}}
-@media (max-width:600px){.stages{grid-template-columns:1fr;padding:40px 24px 48px;row-gap:40px}.st{padding-right:0}.st h3{min-height:0}}
-@media (prefers-reduced-motion:reduce){.js-reveal .st{opacity:1;transform:none}}
+.de-card{margin-top:64px;padding:48px;border-radius:32px;background:#fff;display:grid;grid-template-columns:64px minmax(0,1fr);gap:24px 32px;align-items:start}
+.de-card img{width:64px;height:64px}
+.de-card h3{margin:0;font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-0.03em;font-weight:700}
+.de-card p{margin:16px 0 0;max-width:640px;font-size:19px;line-height:1.5;color:#424245}
+.de-actions{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+@media (max-width:600px){.de-card{grid-template-columns:1fr;padding:32px 24px}.de-card img{width:52px;height:52px}}
 """
-REVEAL = """<script>
-(()=>{const o=document.querySelector('.stages');if(!o||!('IntersectionObserver' in window)||location.hash)return;
-document.documentElement.classList.add('js-reveal');
-new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){o.classList.add('in');io.disconnect();}}),{threshold:.15}).observe(o);})();
-</script>"""
 
 # ---------- Nav ----------
 NAV_ITEMS = [('building', 'Building', '/building'), ('working', 'Working together', '/working-together'), ('manifesto', 'Manifesto', '/manifesto')]
@@ -289,12 +261,8 @@ for name, k in [('Sonaverse', 'sonaverse'), ('Love Sunny', 'lovesunny'), ('Hummo
     assert n == 1, name
 s = sub1(s, '<h3 style="margin: 24px 0 0; font-size: 48px; letter-spacing: -0.04em; font-weight: 700">Daring Exploit</h3>',
          '<h3 style="margin: 24px 0 0; display: flex; align-items: center; gap: 16px; font-size: 48px; letter-spacing: -0.04em; font-weight: 700"><img src="' + ICON['daringexploit'] + '" alt="" width="48" height="48" style="width: 48px; height: 48px">Daring Exploit</h3>')
-# "What could we create together?": each stage with its promise, linking to its column on Working together
-STAGES = [('Discover', "Identify what's possible."), ('Design', 'Determine what should exist.'), ('Realise', 'Make it happen.'), ('Evolve', 'Explore what you could become.')]
-s, n = re.subn(r'<ol aria-label="How an engagement can unfold"[^>]*>.*?</ol>',
-    '<ol class="stage-list" aria-label="How an engagement can unfold">' + ''.join(
-        f'<li><a class="sl" href="/working-together#{st.lower()}"><span class="sl-num">0{i+1}</span><span class="sl-name">{st}</span><span class="sl-lead">{lead}</span><span class="sl-go" aria-hidden="true">›</span></a></li>'
-        for i, (st, lead) in enumerate(STAGES)) + '</ol>', s, flags=re.S)
+# "What could we create together?": no service stages here; client work is described at Daring Exploit
+s, n = re.subn(r'<ol aria-label="How an engagement can unfold"[^>]*>.*?</ol>\n?', '', s, flags=re.S)
 assert n == 1
 V['gomL']['url'] = 'kybernaut.app'; V['hummo']['url'] = 'gethummo.com'
 script = script.replace("const V=", "const V=", 1)
@@ -385,22 +353,19 @@ s = s[:i] + """<div class="wt-hero">
 </div>
 <img class="wt-portrait" src="/creators/kybernaut/portrait.jpg" alt="Jules Saunders speaking on stage" width="792" height="990">
 """ + s[k:]
-# Stages: all four at once, with what I can take on in each (replaces the tabs)
-DELIVER = {'Discover': ['AI opportunity workshops', 'Opportunity maps', 'Business cases', 'Innovation strategy'],
-           'Design': ['Positioning and naming', 'Brand narrative', 'Service design', 'Clickable prototypes'],
-           'Realise': ['MVP design and build', 'AI agents and assistants', 'Technical direction', 'Launch and growth'],
-           'Evolve': ['Product audits', 'Reinvention roadmaps', 'Fractional leadership', 'Commercial partnerships']}
-cols = ''.join(f"""<li class="st" id="{x['name'].lower()}">
-<p class="st-num"><span>0{n+1}</span>{x['name']}</p>
-<h3>{x['lead']}</h3>
-<p class="st-desc">{x['desc']}</p>
-<p class="st-label">What I can take on</p>
-<ul>{''.join(f'<li>{d}</li>' for d in DELIVER[x['name']])}</ul>
-</li>""" for n, x in enumerate(S))
+# Client work: one clear hand-off to Daring Exploit (services are described there, not here)
+DE = 'https://daringexploit.com'
+card = ('<div class="de-card"><img src="' + ICON['daringexploit'] + '" alt="" width="64" height="64"><div>'
+        '<p style="margin: 0 0 12px; font-family: \'Geist Mono\', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6e6e73">DARING EXPLOIT · AI PRODUCT STUDIO</p>'
+        '<h3>A small number of select engagements.</h3>'
+        '<p>Daring Exploit is where I take on client work, holding AI branding and positioning, product design and innovation, and user engagement and delivery in one pair of hands, from first spark to shipped product.</p>'
+        '<div class="de-actions"><a class="btn" href="' + DE + '" rel="noopener"' + creator.track('Project Click', project='daringexploit', placement='working_handoff') + ' style="display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Visit Daring Exploit <span aria-hidden="true">↗</span></a>'
+        '<a href="' + DE + '/how-we-work" rel="noopener" style="font-size: 17px; font-weight: 500">See how I work there ›</a></div>'
+        '</div></div>')
 i = s.index('<div style="margin-top: 80px; border-radius: 32px; background: #fff; padding: 16px 16px 0">')
 j = s.index('</section>', i); k = s.rindex('</div>', i, j)
-s = s[:i] + '<ol class="stages" aria-label="Ways I can help">' + cols + '</ol>\n' + s[k:]
-s = sub1(s, 'That\'s where I can help.</p>', 'That\'s where I can help. <span style="color: #86868b">Stage by stage.</span></p>')
+s = s[:i] + card + '\n' + s[k:]
+s = sub1(s, 'That\'s where I can help.</p>', 'That\'s where Daring Exploit comes in.</p>')
 # "I build, not just advise." before "How I work."
 i = s.index('<section style="max-width: 1120px; margin: 0 auto; padding: 140px 24px">\n<div style="display: flex; flex-wrap: wrap; gap: 48px 80px">')
 s = s[:i] + ventures_row() + s[i:]
@@ -410,7 +375,7 @@ s = sub1(s, 'Opens the contact form at Daring Exploit, my professional practice.
 s = inject(s, 'working')
 css = styles(src) + '''
 ''' + WT_CSS
-script = REVEAL
+script = ''
 page('working-together', 'Working together · Jules Saunders', 'From the first question to the working product. Jules Saunders works with ambitious people and organisations through Daring Exploit, his independent professional practice.', css, fix(s), script)
 
 # ---------- Manifesto ----------

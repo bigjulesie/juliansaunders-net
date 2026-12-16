@@ -14,7 +14,7 @@ Every "Start a conversation" button and link (home, Working together, Manifesto,
 
 ## Ventures and services
 
-The order, addresses and icons of the ventures (`public/ventures/`) are set once in `build.py` `VENTURES` and used by the footer and the "I build, not just advise." row on Working together. The four stages on Working together, with "What I can take on" in each, match the A4 services one-pager (`DELIVER` in `build.py`). The Hummo icon is a placeholder until the real one is supplied. The direct email is `creators/shared.json` "contact.email".
+The order, addresses and icons of the ventures (`public/ventures/`) are set once in `build.py` `VENTURES` and used by the footer and the "I build, not just advise." row on Working together. Services are described only on daringexploit.com: the personal site is about Jules (track record, ventures, thinking) and Working together hands client work off to Daring Exploit. The Hummo icon is a placeholder until the real one is supplied. The direct email is `creators/shared.json` "contact.email".
 
 ## Creator landing pages
 

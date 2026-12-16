@@ -59,15 +59,6 @@ a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}
 .sona-dot{width:10px;height:10px;border-radius:50%;background:#e8590c;animation:sona-pulse 1.4s ease-in-out infinite}
 @keyframes sona-pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 
-.stage-list{list-style:none;margin:12px 0 0;padding:0;border-bottom:1px solid #d2d2d7}
-.stage-list a{display:grid;grid-template-columns:28px 96px minmax(0,1fr) 16px;align-items:baseline;gap:12px;min-height:56px;padding:16px 0;border-top:1px solid #d2d2d7;color:#1d1d1f;text-decoration:none !important}
-.sl-num{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#c2410c}
-.sl-name{font-size:17px;font-weight:650;letter-spacing:-0.01em}
-.sl-lead{font-size:17px;color:#6e6e73;transition:color .2s ease}
-.sl-go{font-size:20px;color:#86868b;transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s ease}
-.stage-list a:hover .sl-lead{color:#1d1d1f}.stage-list a:hover .sl-go{color:#0066cc;transform:translateX(3px)}
-@media (max-width:600px){.stage-list a{grid-template-columns:28px minmax(0,1fr) 16px;row-gap:2px}.sl-lead{grid-column:2}.sl-go{grid-column:3;grid-row:1}}
-
 .stage{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#1d1d1f;font-size:15px;font-weight:500}.stage:hover{background:#1d1d1f;color:#fff;text-decoration:none}
 dialog::backdrop{background:rgba(0,0,0,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
@@ -207,7 +198,6 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">I work with ambitious individuals and organisations who want to explore new possibilities, challenge established thinking and turn ideas into commercially valuable realities.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #424245">From strategic vision to product design and engineering, I bring together the capabilities needed to move from the imaginable to the achievable.</p>
-<ol class="stage-list" aria-label="How an engagement can unfold"><li><a class="sl" href="/working-together#discover"><span class="sl-num">01</span><span class="sl-name">Discover</span><span class="sl-lead">Identify what's possible.</span><span class="sl-go" aria-hidden="true">›</span></a></li><li><a class="sl" href="/working-together#design"><span class="sl-num">02</span><span class="sl-name">Design</span><span class="sl-lead">Determine what should exist.</span><span class="sl-go" aria-hidden="true">›</span></a></li><li><a class="sl" href="/working-together#realise"><span class="sl-num">03</span><span class="sl-name">Realise</span><span class="sl-lead">Make it happen.</span><span class="sl-go" aria-hidden="true">›</span></a></li><li><a class="sl" href="/working-together#evolve"><span class="sl-num">04</span><span class="sl-name">Evolve</span><span class="sl-lead">Explore what you could become.</span><span class="sl-go" aria-hidden="true">›</span></a></li></ol>
 <p style="margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><a class="btn" href="https://daringexploit.com/#contact" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 17px; font-weight: 500">Start a conversation <span aria-hidden="true">↗</span></a><a href="/working-together" style="font-size: 17px; font-weight: 500">How we could work together ›</a></p>
 </div>
 </div>
