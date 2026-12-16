@@ -30,7 +30,7 @@ GRADIENT = 'background: linear-gradient(92deg, #f59f00 0%, #e8590c 45%, #d6336c 
 EMAIL = CONTACT.get('email', '')
 CRED = ("I've founded and sold creative agencies, taken a company from first idea to IPO, "
         "and raised millions for technology ventures through to exit.")
-CRED_SOFT = "Several began on my kitchen table, so I know where to put the energy to get results."
+CRED_SOFT = "Several started on my kitchen table, so I know where to put the energy to get results."
 # One order everywhere (matches the one-pager): ventures first, practice, then the product still in development.
 VENTURES = [
     ('sonaverse', 'Sonaverse', 'https://sonaverse.ai', 'sonaverse.ai', '/ventures/sonaverse.svg'),
